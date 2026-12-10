@@ -209,6 +209,7 @@ header{border-bottom:1px solid var(--line)}
 header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 20px}
 header .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:56px}
 header .brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 header nav a{color:var(--muted);text-decoration:none;font-size:15px}
 header nav a:hover{color:var(--fg)}
 main{padding-top:28px;padding-bottom:40px}
@@ -254,7 +255,7 @@ def page(path, title, description, body):
 {body}
 </main>
 <footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
-<a href="{MARKETPLACE}">Install from JetBrains Marketplace</a> · <a href="{ISSUES}">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+<a href="{MARKETPLACE}">Install from JetBrains Marketplace</a> · <a href="{ISSUES}">Report a problem</a> · <a href="/privacy/">Privacy</a> · <a href="/eula/">Licence (EULA)</a></div></footer>
 </body>
 </html>
 """
@@ -263,6 +264,23 @@ def page(path, title, description, body):
     with open(target, "w", encoding="utf-8") as f:
         f.write(doc)
     return path
+
+
+def md_to_html(md):
+    """Tiny Markdown subset for EULA.md: # / ## headings, paragraphs, **bold**, *italic*, `code`, [text](url)."""
+    import re
+    def inline(t):
+        t = e(t, quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
+        t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+        return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
+    out = []
+    for block in re.split(r"\n\s*\n", md.strip()):
+        text = " ".join(line.strip() for line in block.splitlines())
+        m = re.match(r"(#{1,3}) (.*)", text)
+        out.append(f"<h{len(m.group(1))}>{inline(m.group(2))}</h{len(m.group(1))}>" if m else f"<p>{inline(text)}</p>")
+    return "\n".join(out)
 
 
 def install_block():
@@ -439,6 +457,10 @@ def build():
 </table>
 <p>{install_block()}</p>
 """))
+
+    # ---- EULA, generated from EULA.md so the two never differ
+    pages.append(page("/eula/", "Loglight End User License Agreement",
+        "The licence terms for Loglight - Log File Viewer.", md_to_html(open(os.path.join(OUT, "..", "EULA.md"), encoding="utf-8").read())))
 
     # ---- privacy
     pages.append(page("/privacy/", "Loglight privacy policy",

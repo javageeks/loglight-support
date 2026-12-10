@@ -7,6 +7,7 @@ header{border-bottom:1px solid var(--line)}
 header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 20px}
 header .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:56px}
 header .brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 header nav a{color:var(--muted);text-decoration:none;font-size:15px}
 header nav a:hover{color:var(--fg)}
 main{padding-top:28px;padding-bottom:40px}
