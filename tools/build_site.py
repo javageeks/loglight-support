@@ -188,7 +188,7 @@ Nov 28 10:15:32 web-1 kernel: [ 1234.5678] eth0: link down""",
         notes=[
             "Recognised keys: time <code>@timestamp</code>, <code>timestamp</code>, <code>time</code>, <code>ts</code>, <code>@t</code>; level <code>level</code>, <code>lvl</code>, <code>severity</code>, <code>log.level</code>, <code>levelname</code>, <code>@l</code>; message <code>message</code>, <code>msg</code>, <code>@m</code>, <code>@mt</code>, <code>event</code>; logger <code>logger</code>, <code>logger_name</code>, <code>log.logger</code>, <code>name</code>; thread <code>thread</code>, <code>thread_name</code>.",
             "Nested objects one or two levels deep become dotted keys, so ECS <code>{\"log\":{\"level\":\"warn\"}}</code> is read as <code>log.level</code>.",
-            "In the Table tab (Pro, free during early access) every other JSON field gets its own column, which you can sort.",
+            "In the Table tab every other JSON field gets its own column, which you can sort.",
         ],
     ),
 ]
@@ -296,7 +296,7 @@ def build():
 <li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
 <li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
 <li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
-<li><b>Pro, free during early access:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
+<li><b>Understand errors:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
 <li><b>Private:</b> no network connections, no telemetry, no account. <a href="/privacy/">Privacy policy</a></li>
 </ul>
 <h2>Supported log formats</h2>
@@ -419,7 +419,8 @@ def build():
     pages.append(page("/features/", "Loglight features",
         "Everything Loglight does: detection, highlighting, stack traces, navigation, filters, pattern grouping, table view, large-file mode and Copy Error for AI.",
         f"""<h1>Features</h1>
-<h2>Free</h2>
+<p>Everything below is free.</p>
+<h2>Reading logs</h2>
 <table>
 <tr><td>Format detection</td><td>12 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
 <tr><td>Highlighting</td><td>levels, exceptions, timestamps, threads and loggers; works in light and dark themes; every colour customisable</td></tr>
@@ -428,7 +429,7 @@ def build():
 <tr><td>Console output</td><td>ANSI colour codes hidden and their colours applied</td></tr>
 <tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
 </table>
-<h2>Pro (free during early access)</h2>
+<h2>Understanding errors</h2>
 <table>
 <tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
 <tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>

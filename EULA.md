@@ -20,9 +20,9 @@ products and of JetBrains Marketplace is governed by your separate agreements wi
 2.1. Subject to this Agreement, the Licensor grants you a non-exclusive, non-transferable, worldwide licence to install
 and use the Plugin with JetBrains products, for personal or commercial purposes.
 
-2.2. **Free and Pro features.** The Plugin currently includes free features and "Pro" features. During early access,
-Pro features are available free of charge. The Licensor may later require a paid licence for Pro features. If that
-happens, it will be announced in the Plugin's change notes, and the free features will remain free.
+2.2. **Free and Pro features.** All features of the Plugin are currently free. The Licensor may later offer new,
+separate features that require a paid licence ("Pro" features). If that happens, it will be announced in the
+Plugin's change notes, and features that were free before will remain free.
 
 2.3. You may not: (a) sell, rent, lease, sublicense or redistribute the Plugin, except as allowed by JetBrains
 Marketplace; (b) reverse engineer, decompile or disassemble the Plugin, except to the extent applicable law expressly
