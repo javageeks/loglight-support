@@ -324,7 +324,8 @@ def build():
 <h2 id="ideolog">Using Ideolog or another log plugin too?</h2>
 <p>Only one plugin can own <code>*.log</code>. Under <b>Settings → Editor → File Types</b>, select <b>Loglight Log</b> and make sure <code>*.log</code> is listed there.</p>
 <h2 id="other-files">Opening files that don't end in .log</h2>
-<p>For rotated or differently named files such as <code>app.log.1</code> or <code>catalina.out</code>, add the pattern (for example <code>*.log.*</code> or <code>catalina.out</code>) to <b>Loglight Log</b> under <b>Settings → Editor → File Types</b>.</p>
+<p>From Loglight 0.3.2, rotated logs such as <code>app.log.1</code> or <code>app.log.2026-12-10</code>, and Tomcat's <code>catalina.out</code>, open in Loglight directly. For any other text file, such as <code>nohup.out</code>, right-click it and choose <b>Open as Loglight</b>; it stays that way after a restart.</p>
+<p>On 0.3.1 and earlier, add the pattern (for example <code>*.log.*</code>) to <b>Loglight Log</b> under <b>Settings → Editor → File Types</b>.</p>
 <h2>Settings</h2>
 <p><b>Settings → Tools → Loglight</b>: stack-trace folding, the bar on top of logs, custom formats with a live tester, and the Copy Error for AI prompt. Colours: <b>Settings → Editor → Color Scheme → Loglight</b>.</p>
 """))
