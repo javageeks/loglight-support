@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""Builds the Loglight docs site (static HTML) into ../site.
+
+Run from anywhere:  python3 tools/build_site.py
+Cloudflare Pages settings: build command empty, build output directory "site".
+Change BASE_URL if the Pages project gets a different address or a custom domain.
+"""
+import html
+import os
+from datetime import date
+
+BASE_URL = "https://loglight.pages.dev"
+MARKETPLACE = "https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer"
+ISSUES = "https://github.com/javageeks/loglight-support/issues"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
+TODAY = date.today().isoformat()
+
+e = html.escape
+
+# ---------------------------------------------------------------- formats
+# Each: slug, name, title (SEO), intro, sample (exact lines Loglight detects), fields, notes (list of html),
+# setup (html or None). Samples are taken from the plugin's own test files.
+FORMATS = [
+    dict(
+        slug="spring-boot", shown="Spring Boot", name="Spring Boot",
+        title="Spring Boot log viewer for IntelliJ IDEA",
+        intro="Spring Boot's default log layout (Spring Boot 3.x console and file output) is detected with no setup.",
+        sample="""2026-11-28T10:15:30.123+05:30  INFO 48213 --- [demo] [           main] c.e.demo.DemoApplication : Starting DemoApplication using Java 21
+2026-11-28T10:15:31.002+05:30  WARN 48213 --- [demo] [           main] o.h.e.j.e.i.JdbcEnvironmentInitiator : HHH000342: Could not obtain connection
+2026-11-28T10:15:32.450+05:30 ERROR 48213 --- [demo] [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() threw exception
+java.lang.IllegalStateException: Order 42 not found
+	at com.example.demo.OrderService.load(OrderService.java:57)
+	at com.example.demo.OrderController.get(OrderController.java:31)""",
+        fields="time, level, process id, application name and thread, logger, message",
+        notes=[
+            "The Spring Boot banner at the top of the file doesn't confuse detection.",
+            "Java stack traces fold after the first frames. Ctrl+click (Cmd+click on macOS) a frame such as <code>OrderService.java:57</code> to open that line.",
+            "Console output saved with ANSI colours (for example from <code>spring.output.ansi.enabled=always</code>) shows the colours, not the escape codes.",
+            "To write a log file, set <code>logging.file.name=app.log</code> in <code>application.properties</code>.",
+        ],
+    ),
+    dict(
+        slug="logback-log4j", shown="Logback / Log4j", name="Logback and Log4j",
+        title="Logback and Log4j 2 log viewer for IntelliJ IDEA",
+        intro="The default Logback pattern, the common Log4j 2 pattern and their dated variants are detected with no setup.",
+        sample="""10:15:30.123 [main] INFO  com.example.App - Application starting
+10:15:30.456 [main] DEBUG com.example.db.Pool - Opening pool size=10
+10:15:31.789 [worker-1] ERROR com.example.Job - Job failed
+java.lang.RuntimeException: boom
+	at com.example.Job.run(Job.java:12)
+10:15:32.001 [main] WARN  com.example.App - Slow start""",
+        fields="time, thread, level, logger, message",
+        notes=[
+            "Also detected: <code>2026-11-28 10:15:30,123 [main] ERROR com.example.Foo - message</code> and <code>2026-11-28 10:15:30,123 ERROR [main] com.example.Foo: message</code>.",
+            "These match Logback's <code>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</code> and Log4j 2's <code>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</code>.",
+            "Using a different pattern? Add it as a <a href=\"/formats/custom/\">custom format</a>; it takes about a minute with the live tester.",
+        ],
+    ),
+    dict(
+        slug="java-util-logging", shown="java.util.logging", name="java.util.logging",
+        title="java.util.logging (JUL) log viewer for IntelliJ IDEA",
+        intro="The default <code>SimpleFormatter</code> output of java.util.logging is detected with no setup.",
+        sample="""Nov 28, 2026 10:15:30 AM com.example.App main
+INFO: Application starting
+Nov 28, 2026 10:15:31 AM com.example.Job run
+SEVERE: Job failed
+Nov 28, 2026 10:15:32 AM com.example.App main
+WARNING: Slow start""",
+        fields="time, logger and method (first line), level and message (second line)",
+        notes=[
+            "SEVERE is shown as an error, WARNING as a warning, and CONFIG/FINE/FINER/FINEST step back like DEBUG.",
+            "Known limit: each JUL record spans two lines, and Loglight currently counts them as two entries. A fix is planned.",
+        ],
+    ),
+    dict(
+        slug="python", shown="Python logging", name="Python logging",
+        title="Python log viewer for PyCharm and IntelliJ IDEA",
+        intro="The common layouts of Python's <code>logging</code> module, including the <code>basicConfig()</code> default, are detected with no setup.",
+        sample="""2026-11-28 10:15:30,123 - app.main - INFO - Starting
+2026-11-28 10:15:31,456 - app.jobs - ERROR - Job failed
+Traceback (most recent call last):
+  File "/srv/app/jobs.py", line 42, in run
+    result = compute(x)
+  File "/srv/app/compute.py", line 7, in compute""",
+        fields="time, logger, level, message",
+        notes=[
+            "Detected layouts: <code>%(asctime)s - %(name)s - %(levelname)s - %(message)s</code>, <code>%(asctime)s %(levelname)s %(name)s: %(message)s</code> and the default <code>%(levelname)s:%(name)s:%(message)s</code>.",
+            "Tracebacks fold, and Ctrl+click on a <code>File \"...\", line N</code> frame opens that line when the file is in your project.",
+            "Django and Flask logs use the same module, so they work when they use one of these layouts.",
+        ],
+    ),
+    dict(
+        slug="laravel-monolog", shown="Laravel / Monolog", name="Laravel and Monolog",
+        title="Laravel log viewer for PhpStorm (laravel.log)",
+        intro="Laravel's <code>storage/logs/laravel.log</code> and other Monolog line-formatter logs are detected with no setup.",
+        sample="""[2026-11-28 10:15:30] local.INFO: User logged in {"id":5}
+[2026-11-28 10:15:31] local.ERROR: SQLSTATE[HY000] Connection refused {"exception":"[object] (PDOException(code: 2002))"}
+#0 /var/www/app/vendor/laravel/framework/src/Illuminate/Database/Connector.php(70): PDO->__construct()
+#1 /var/www/app/app/Http/Controllers/UserController.php(23): DB::select()
+[2026-11-28 10:15:32] local.WARNING: Cache miss""",
+        fields="time, channel (environment), level, message",
+        notes=[
+            "All Monolog levels are recognised: DEBUG, INFO, NOTICE, WARNING, ERROR, CRITICAL, ALERT, EMERGENCY.",
+            "PHP frames such as <code>UserController.php(23)</code> are clickable and open the file in your project.",
+        ],
+    ),
+    dict(
+        slug="rails", shown="Ruby / Rails", name="Ruby on Rails",
+        title="Ruby on Rails log viewer for RubyMine",
+        intro="The default Ruby <code>Logger</code> format used by Rails is detected with no setup.",
+        sample="""I, [2026-11-28T10:15:30.123456 #12345]  INFO -- app: Started GET "/orders/42"
+W, [2026-11-28T10:15:31.002000 #12345]  WARN -- app: Slow query (900ms)
+E, [2026-11-28T10:15:32.450000 #12345] ERROR -- app: ActiveRecord::RecordNotFound""",
+        fields="time, process id, level, program name, message",
+        notes=[
+            "Rails' default development log (plain request lines without the prefix) falls back to generic highlighting: timestamps and level words are still coloured.",
+        ],
+    ),
+    dict(
+        slug="android-logcat", shown="Android logcat", name="Android logcat",
+        title="Android logcat file viewer for Android Studio",
+        intro="Saved logcat output in the default <code>threadtime</code> format is detected with no setup.",
+        sample="""11-28 10:15:30.123  1234  5678 I ActivityManager: Start proc 1234:com.example.app
+11-28 10:15:31.456  1234  5678 W OkHttp  : Slow response 2300ms
+11-28 10:15:32.789  1234  5678 E AndroidRuntime: FATAL EXCEPTION: main""",
+        fields="time, process and thread ids, priority (V, D, I, W, E, F, A), tag, message",
+        notes=[
+            "Save a log with <code>adb logcat -v threadtime -d &gt; device.log</code> and open it in the IDE.",
+        ],
+    ),
+    dict(
+        slug="nginx-error", shown="nginx error log", name="nginx error log",
+        title="nginx error.log viewer for JetBrains IDEs",
+        intro="nginx's <code>error.log</code> format is detected with no setup.",
+        sample="""2026/11/28 10:15:30 [notice] 1#1: start worker processes
+2026/11/28 10:15:31 [error] 31#31: *7 connect() failed (111: Connection refused) while connecting to upstream
+2026/11/28 10:15:32 [warn] 31#31: *9 an upstream response is buffered to a temporary file""",
+        fields="time, level (debug to emerg), process#thread, message",
+        notes=["crit, alert and emerg are shown as errors."],
+    ),
+    dict(
+        slug="access-log", shown="Apache / nginx access log", name="Apache and nginx access logs",
+        title="Apache and nginx access log viewer for JetBrains IDEs",
+        intro="Access logs in the Common and Combined Log Formats (the Apache and nginx defaults) are detected with no setup.",
+        sample="""127.0.0.1 - - [28/Nov/2026:10:15:30 +0530] "GET / HTTP/1.1" 200 612 "-" "curl/8.5"
+127.0.0.1 - - [28/Nov/2026:10:15:31 +0530] "GET /missing HTTP/1.1" 404 153 "-" "curl/8.5"
+127.0.0.1 - - [28/Nov/2026:10:15:32 +0530] "POST /api HTTP/1.1" 502 157 "-" "curl/8.5\"""",
+        fields="client address, time, request line, status, the rest of the line",
+        notes=[
+            "Access logs have no level, so Loglight uses the status code: 5xx counts as an error and 4xx as a warning. The banner counts and Next/Previous Problem then take you straight to failed requests.",
+            "Access logs usually end in <code>.log</code>; for other names see <a href=\"/getting-started/#other-files\">opening other files</a>.",
+        ],
+    ),
+    dict(
+        slug="logfmt", shown="logfmt (Go, logrus, slog)", name="logfmt (Go, logrus, slog)",
+        title="logfmt log viewer for GoLand (logrus, slog)",
+        intro="key=value logs from Go's <code>log/slog</code> text handler, logrus and other logfmt writers are detected with no setup.",
+        sample="""time="2026-11-28T10:15:30Z" level=info msg="starting server" port=8080
+time="2026-11-28T10:15:31Z" level=error msg="db unreachable" err="dial tcp: refused"
+time=2026-11-28T10:15:32Z level=WARN msg="slow query" ms=900""",
+        fields="time (<code>time</code> or <code>ts</code>), level (<code>level</code> or <code>lvl</code>), message and the remaining keys",
+        notes=[
+            "The line must start with <code>time=</code> or <code>ts=</code>, followed by <code>level=</code> or <code>lvl=</code>. That's the default for slog's <code>TextHandler</code> and logrus' text formatter when writing to a file.",
+            "Go panic frames such as <code>/home/u/app/main.go:42 +0x1d</code> are clickable.",
+        ],
+    ),
+    dict(
+        slug="syslog", shown="syslog", name="syslog",
+        title="syslog viewer for JetBrains IDEs",
+        intro="Classic BSD syslog lines, as in <code>/var/log/syslog</code> and <code>/var/log/messages</code>, are detected with no setup.",
+        sample="""Nov 28 10:15:30 web-1 sshd[812]: Accepted publickey for deploy from 10.0.0.5
+Nov 28 10:15:31 web-1 app[1204]: ERROR payment failed for order 42
+Nov 28 10:15:32 web-1 kernel: [ 1234.5678] eth0: link down""",
+        fields="time, host, program and pid, message",
+        notes=[
+            "syslog lines carry no level field, so Loglight looks for level words in the message (ERROR, WARN, <code>[error]</code>, <code>level=warn</code> and similar).",
+            "Rotated files such as <code>syslog.1</code> need to be opened as a log; see <a href=\"/getting-started/#other-files\">opening other files</a>.",
+        ],
+    ),
+    dict(
+        slug="json-lines", shown="JSON lines", name="JSON lines",
+        title="JSON log viewer for IntelliJ IDEA (Logstash, ECS, pino, bunyan)",
+        intro="One-JSON-object-per-line logs from Logstash encoder, Elastic Common Schema (ECS), pino, bunyan, Serilog compact JSON and similar writers are detected with no setup.",
+        sample="""{"@timestamp":"2026-11-28T10:15:30.123Z","level":"INFO","logger_name":"com.example.App","thread_name":"main","message":"Starting"}
+{"@timestamp":"2026-11-28T10:15:31.456Z","level":"ERROR","logger_name":"com.example.Job","thread_name":"w-1","message":"Job failed"}
+{"@timestamp":"2026-11-28T10:15:32.789Z","log":{"level":"warn","logger":"app"},"message":"Slow start"}""",
+        fields="time, level, logger, thread and message from the usual key names, plus every other field",
+        notes=[
+            "Recognised keys: time <code>@timestamp</code>, <code>timestamp</code>, <code>time</code>, <code>ts</code>, <code>@t</code>; level <code>level</code>, <code>lvl</code>, <code>severity</code>, <code>log.level</code>, <code>levelname</code>, <code>@l</code>; message <code>message</code>, <code>msg</code>, <code>@m</code>, <code>@mt</code>, <code>event</code>; logger <code>logger</code>, <code>logger_name</code>, <code>log.logger</code>, <code>name</code>; thread <code>thread</code>, <code>thread_name</code>.",
+            "Nested objects one or two levels deep become dotted keys, so ECS <code>{\"log\":{\"level\":\"warn\"}}</code> is read as <code>log.level</code>.",
+            "In the Table tab every other JSON field gets its own column, which you can sort.",
+        ],
+    ),
+]
+
+EXTRA_FORMAT_PAGES = [
+    ("custom", "Your own format"),
+    ("log-exports", "Kibana, Datadog, Splunk and CloudWatch exports"),
+]
+
+# ---------------------------------------------------------------- layout
+CSS = """
+:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--line:#d1d9e0;--accent:#c2410c;--code:#f6f8fa;--err:#cf222e;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--line:#30363d;--accent:#fb923c;--code:#161b22;--err:#ff7b72;--warn:#d29922}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+header{border-bottom:1px solid var(--line)}
+header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 20px}
+header .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:56px}
+header .brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;margin-right:auto}
+header nav a{color:var(--muted);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--fg)}
+main{padding-top:28px;padding-bottom:40px}
+h1{font-size:30px;line-height:1.25;margin:0 0 12px}
+h2{font-size:21px;margin:34px 0 10px}
+p.lead{font-size:18px;color:var(--muted);margin-top:0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 4px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0;font-size:13px;white-space:pre}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:0;list-style:none}
+.grid li a{display:block;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--fg)}
+.grid li a:hover{border-color:var(--accent)}
+.grid li small{display:block;color:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .in{padding-top:16px;padding-bottom:24px}
+"""
+
+NAV = [("/getting-started/", "Getting started"), ("/formats/", "Formats"), ("/features/", "Features"),
+       ("/privacy/", "Privacy"), (ISSUES, "Issues")]
+
+
+def page(path, title, description, body):
+    """path like '/formats/python/' ; writes site/formats/python/index.html"""
+    nav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in NAV)
+    full_title = title if title.startswith("Loglight") else f"{title} | Loglight"
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{BASE_URL}{path}">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav>{nav}</nav></div></header>
+<main>
+{body}
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="{MARKETPLACE}">Install from JetBrains Marketplace</a> · <a href="{ISSUES}">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>
+"""
+    target = os.path.join(OUT, path.strip("/"), "index.html")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(doc)
+    return path
+
+
+def install_block():
+    return (f'<p><a class="btn" href="{MARKETPLACE}">Get Loglight from JetBrains Marketplace</a></p>'
+            '<p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.'
+            '</p>')
+
+
+def build():
+    os.makedirs(OUT, exist_ok=True)
+    pages = []
+    with open(os.path.join(OUT, "style.css"), "w") as f:
+        f.write(CSS.strip() + "\n")
+    with open(os.path.join(OUT, "favicon.svg"), "w") as f:
+        f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#c2410c"/>'
+                '<rect x="7" y="8" width="18" height="3" rx="1.5" fill="#fff"/><rect x="7" y="14.5" width="12" height="3" rx="1.5" fill="#fff"/>'
+                '<rect x="7" y="21" width="15" height="3" rx="1.5" fill="#fff"/></svg>\n')
+
+    format_list = "".join(
+        f'<li><a href="/formats/{fm["slug"]}/">{e(fm["name"])}</a></li>' for fm in FORMATS)
+
+    # ---- home
+    pages.append(page("/", "Loglight: log file viewer for IntelliJ IDEA, PyCharm and other JetBrains IDEs",
+        "Loglight makes .log files readable in JetBrains IDEs: automatic format detection, coloured levels, folded and clickable stack traces, filters, a table view and large-file mode. Runs offline.",
+        f"""<h1>Readable log files in your JetBrains IDE</h1>
+<p class="lead">Loglight is a log file viewer plugin for IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine and Android Studio (2025.2 and newer). Open a <code>.log</code> file and it's readable straight away: no regex setup, no restart, and the file stays editable.</p>
+{install_block()}
+<h2>What you get</h2>
+<ul>
+<li><b>Automatic format detection</b> for 12 common formats, and your own formats with a live tester.</li>
+<li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
+<li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
+<li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
+<li><b>Understand errors:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
+<li><b>Private:</b> no network connections, no telemetry, no account. <a href="/privacy/">Privacy policy</a></li>
+</ul>
+<h2>Supported log formats</h2>
+<ul class="grid">{format_list}<li><a href="/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/formats/log-exports/">Kibana, Datadog, Splunk exports<small>from 0.3.2</small></a></li></ul>
+<p>Not on the list? Lines that match no format still get timestamps and level words highlighted, and you can <a href="/formats/custom/">add your own format</a> in a minute.</p>
+"""))
+
+    # ---- getting started
+    pages.append(page("/getting-started/", "Getting started with Loglight",
+        "Install Loglight, open a log, jump between errors, filter, and use the table view. Four steps.",
+        f"""<h1>Getting started</h1>
+{install_block()}
+<h2>1. Open a log file</h2>
+<p>Open any <code>.log</code> file in the editor. Loglight detects the format from the first lines and shows it in the bar above the file, with the number of errors and warnings. If the guess is wrong, click <b>Re-detect</b>, or add your own format under <b>Settings</b> (link in the same bar).</p>
+<h2>2. Jump to the problems</h2>
+<p>Click the error or warning count in the bar to go to the next one. From the keyboard:</p>
+<table><tr><th>Action</th><th>Windows / Linux</th></tr>
+<tr><td>Next / Previous Problem (warning or error)</td><td><code>Alt+PageDown</code> / <code>Alt+PageUp</code></td></tr>
+<tr><td>Next / Previous Error</td><td><code>Ctrl+Alt+PageDown</code> / <code>Ctrl+Alt+PageUp</code></td></tr></table>
+<p>All of these are in the editor's right-click menu and can be changed under <b>Settings → Keymap</b>. Ctrl+click (Cmd+click on macOS) a stack frame to open the source line.</p>
+<h2>3. Filter, group and switch to the table</h2>
+<p>Open <b>View → Tool Windows → Loglight</b>. The <b>Filter</b> tab hides levels, text, loggers or threads (hidden lines fold into "⋯ N lines hidden by filter"). The <b>Patterns</b> tab groups repeating messages so you can see what's noisy. Switch the editor from <b>Text</b> to <b>Table</b> at the bottom of the editor for one row per entry, with JSON fields as columns.</p>
+<h2>4. Ask an AI about an error</h2>
+<p>Right-click an error line and choose <b>Copy Error for AI</b>. Loglight copies the entry, its stack trace and the lines before it as a prompt, with emails, IP addresses, tokens and keys masked. Paste it into any AI chat.</p>
+<h2 id="ideolog">Using Ideolog or another log plugin too?</h2>
+<p>Only one plugin can own <code>*.log</code>. Under <b>Settings → Editor → File Types</b>, select <b>Loglight Log</b> and make sure <code>*.log</code> is listed there.</p>
+<h2 id="other-files">Opening files that don't end in .log</h2>
+<p>From Loglight 0.3.2, rotated logs such as <code>app.log.1</code> or <code>app.log.2026-12-10</code>, and Tomcat's <code>catalina.out</code>, open in Loglight directly. For any other text file, such as <code>nohup.out</code>, right-click it and choose <b>Open as Loglight</b>; it stays that way after a restart.</p>
+<p>On 0.3.1 and earlier, add the pattern (for example <code>*.log.*</code>) to <b>Loglight Log</b> under <b>Settings → Editor → File Types</b>.</p>
+<h2>Settings</h2>
+<p><b>Settings → Tools → Loglight</b>: stack-trace folding, the bar on top of logs, custom formats with a live tester, and the Copy Error for AI prompt. Colours: <b>Settings → Editor → Color Scheme → Loglight</b>.</p>
+"""))
+
+    # ---- formats index
+    rows = "".join(f'<li><a href="/formats/{fm["slug"]}/">{e(fm["name"])}<small>{fm["fields"].split(",")[0]} …</small></a></li>' for fm in FORMATS)
+    pages.append(page("/formats/", "Log formats Loglight detects",
+        "Spring Boot, Logback, Log4j, java.util.logging, Python, Laravel, Rails, Android logcat, nginx, access logs, syslog, logfmt and JSON lines, detected automatically.",
+        f"""<h1>Supported log formats</h1>
+<p class="lead">Loglight reads the first 64 KB of a log and picks the format that fits most lines. Banners, blank lines and stack traces at the top are skipped, so they don't break detection.</p>
+<ul class="grid">{format_list}</ul>
+<h2>Something else</h2>
+<ul class="grid"><li><a href="/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/formats/log-exports/">Kibana, Datadog, Splunk and CloudWatch exports<small>from 0.3.2</small></a></li></ul>
+<p>Lines that match no format still get timestamps and level words (ERROR, WARN, <code>[error]</code>, <code>level=warn</code>…) highlighted and counted.</p>
+<p>A common format is missing? <a href="{ISSUES}/new">Open an issue</a> with 5 to 10 sample lines, with anything sensitive removed.</p>
+"""))
+
+    # ---- one page per format
+    for fm in FORMATS:
+        notes = "".join(f"<li>{n}</li>" for n in fm["notes"])
+        pages.append(page(f"/formats/{fm['slug']}/", fm["title"],
+            f"Open {fm['name']} logs in a JetBrains IDE with automatic detection, coloured levels, folded stack traces and error navigation. No setup.",
+            f"""<p><a href="/formats/">← All formats</a></p>
+<h1>{e(fm['name'])} logs</h1>
+<p class="lead">{fm['intro']}</p>
+<h2>Example</h2>
+<pre><code>{e(fm['sample'])}</code></pre>
+<h2>What Loglight reads</h2>
+<p>{fm['fields']}.</p>
+<h2>Notes</h2>
+<ul>{notes}</ul>
+<h2>Try it</h2>
+<p>Install Loglight, then open your log. The bar above the file should say <b>{e(fm['shown'])}</b>. If it doesn't, click <b>Re-detect</b>, or <a href="{ISSUES}/new">send us a few sample lines</a>.</p>
+{install_block()}
+"""))
+
+    # ---- custom format
+    pages.append(page("/formats/custom/", "Add your own log format to Loglight",
+        "Teach Loglight a new log format with one Java regular expression and named groups, tested live as you type.",
+        f"""<p><a href="/formats/">← All formats</a></p>
+<h1>Your own log format</h1>
+<p class="lead">If your log uses a layout Loglight doesn't know, describe one line with a regular expression. The live tester shows what matched as you type.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open <b>Settings → Tools → Loglight</b>.</li>
+<li>Under custom formats, click <b>+</b>. A starter pattern is filled in.</li>
+<li>Paste a few lines from your log into the test box.</li>
+<li>Edit the pattern until the tester shows each part in the right place. Click <b>OK</b>. Open logs update at once, with no restart.</li>
+</ol>
+<h2>Named groups</h2>
+<p>Patterns are Java regular expressions matched against a whole line. Name the parts you want highlighted:</p>
+<table><tr><th>Group</th><th>Used for</th></tr>
+<tr><td><code>(?&lt;time&gt;…)</code></td><td>timestamp (muted)</td></tr>
+<tr><td><code>(?&lt;level&gt;…)</code></td><td>level: colours, counts, Next/Previous Problem</td></tr>
+<tr><td><code>(?&lt;thread&gt;…)</code></td><td>thread (muted, filterable)</td></tr>
+<tr><td><code>(?&lt;logger&gt;…)</code></td><td>logger or class (filterable)</td></tr>
+<tr><td><code>(?&lt;msg&gt;…)</code></td><td>the message</td></tr></table>
+<h2>Example</h2>
+<p>For lines like these:</p>
+<pre><code>[28/11/2026 10:15:30.123] &lt;INFO&gt; (worker-1) billing.Invoice | Invoice 1001 created
+[28/11/2026 10:15:32.450] &lt;ERROR&gt; (worker-1) billing.Payment | Payment 1001 failed</code></pre>
+<p>use:</p>
+<pre><code>^\\[(?&lt;time&gt;[^\\]]+)\\] &lt;(?&lt;level&gt;\\w+)&gt; \\((?&lt;thread&gt;[^)]+)\\) (?&lt;logger&gt;\\S+) \\| (?&lt;msg&gt;.*)$</code></pre>
+<p>Custom formats are tried before the built-in ones. Stack traces under a matching line are still recognised and folded.</p>
+"""))
+
+    # ---- log exports (0.3.2)
+    pages.append(page("/formats/log-exports/", "Open Kibana, Datadog, Splunk and CloudWatch log exports in your IDE",
+        "Open CSV, NDJSON and JSON log exports from Kibana/Elasticsearch, Datadog, Splunk, CloudWatch Logs Insights and Grafana Loki as a readable log in a JetBrains IDE.",
+        f"""<p><a href="/formats/">← All formats</a></p>
+<h1>Log exports from Kibana and other log tools</h1>
+<p class="note">Available from Loglight 0.3.2.</p>
+<p class="lead">Exported search results from your log platform open as a normal Loglight log: levels coloured, stack traces kept together, errors counted, and the export file left unchanged.</p>
+<h2>Supported exports</h2>
+<ul>
+<li>Kibana / Elastic: Discover CSV (picked columns or <code>_source</code>), NDJSON, Elasticsearch search responses and ES|QL responses</li>
+<li>Datadog Log Explorer CSV and JSON</li>
+<li>Splunk CSV and JSON</li>
+<li>CloudWatch Logs Insights CSV and JSON</li>
+<li>Grafana Loki JSON</li>
+</ul>
+<h2>How</h2>
+<ol>
+<li>Save the export into your project (or open it from disk).</li>
+<li>Right-click the file in the Project view or its editor tab and choose <b>Open in Loglight</b>, or click the link in the bar above the export.</li>
+</ol>
+<p>Columns such as <code>@timestamp</code>, <code>log.level</code>, <code>message</code> and <code>error.stack_trace</code> are mapped automatically. Multi-line stack traces are kept, and newest-first exports are put back in time order. The IDE's own CSV and JSON editors still open these files as before.</p>
+"""))
+
+    # ---- features
+    pages.append(page("/features/", "Loglight features",
+        "Everything Loglight does: detection, highlighting, stack traces, navigation, filters, pattern grouping, table view, large-file mode and Copy Error for AI.",
+        f"""<h1>Features</h1>
+<p>Everything below is free.</p>
+<h2>Reading logs</h2>
+<table>
+<tr><td>Format detection</td><td>12 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
+<tr><td>Highlighting</td><td>levels, exceptions, timestamps, threads and loggers; works in light and dark themes; every colour customisable</td></tr>
+<tr><td>Stack traces</td><td>folded after the first frames (number configurable); Ctrl/Cmd+click a frame opens the source line (Java/Kotlin, Python, JS/TS, PHP, C#, Go)</td></tr>
+<tr><td>Navigation</td><td>error/warning counts in the bar (click to jump), scrollbar marks, Next/Previous Problem, Next/Previous Error</td></tr>
+<tr><td>Console output</td><td>ANSI colour codes hidden and their colours applied</td></tr>
+<tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
+</table>
+<h2>Understanding errors</h2>
+<table>
+<tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
+<tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>
+<tr><td>Table view</td><td>one row per entry with time, level, thread, logger, message and JSON fields as columns; sortable; follows the file as it grows</td></tr>
+<tr><td>Large-file mode</td><td>logs too large for the editor (hundreds of MB or more) open in the table, which reads only what's on screen</td></tr>
+<tr><td>Copy Error for AI</td><td>the error, its stack trace and the lines before it, as a prompt for any AI chat, with emails, IPs, tokens, keys and card numbers masked; prompt template editable</td></tr>
+</table>
+<p>{install_block()}</p>
+"""))
+
+    # ---- privacy
+    pages.append(page("/privacy/", "Loglight privacy policy",
+        "Loglight runs entirely on your machine: no network connections, no telemetry, no account.",
+        """<h1>Privacy policy</h1>
+<p><i>Effective 1 December 2026</i></p>
+<p><b>Loglight - Log File Viewer</b> is a plugin for JetBrains IDEs by Shaik Khaja Hussain (javageeks).</p>
+<h2>What Loglight does with your data</h2>
+<ul>
+<li><b>Everything stays on your computer.</b> Loglight reads log files you open in the IDE and analyses them locally.</li>
+<li><b>No network connections.</b> The plugin does not connect to any server, ours or anyone else's.</li>
+<li><b>No telemetry or analytics.</b> We do not collect usage statistics, crash reports, or any identifiers.</li>
+<li><b>No account.</b> You do not sign in to anything to use Loglight.</li>
+<li><b>Settings</b> (custom formats, colours, the AI prompt template) are stored by the IDE in its normal configuration folder on your computer.</li>
+</ul>
+<h2>Copy Error for AI</h2>
+<p>"Copy Error for AI" puts a prompt containing log text on your <b>clipboard</b> only. Before copying, Loglight masks common secrets and personal data (for example emails, IP addresses, passwords in <code>key=value</code> form, tokens, API keys and card numbers). Masking is best-effort. Check the text before pasting it into any other tool, since what happens after you paste is governed by that tool's own terms.</p>
+<h2>JetBrains</h2>
+<p>Installing and updating plugins through JetBrains Marketplace is handled by JetBrains under JetBrains' own privacy policy. If Loglight becomes a paid plugin, licences will be handled by JetBrains, and we may receive the order details JetBrains shares with plugin vendors (such as name, country and licence type), used only to provide the licence and support.</p>
+<h2>This website</h2>
+<p>This site uses no cookies, analytics or trackers. It is hosted on Cloudflare Pages, which processes standard request data (such as IP addresses) to serve and protect the site.</p>
+<h2>Contact</h2>
+<p>Questions: <a href="mailto:hello.meensat@gmail.com">hello.meensat@gmail.com</a></p>
+"""))
+
+    # ---- 404, robots, sitemap, headers
+    with open(os.path.join(OUT, "404.html"), "w") as f:
+        f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not found | Loglight</title>'
+                f'<link rel="stylesheet" href="/style.css"></head><body><main><h1>Page not found</h1>'
+                f'<p><a href="/">Loglight docs home</a></p></main></body></html>\n')
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+    urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    with open(os.path.join(OUT, "_headers"), "w") as f:
+        f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+                "  Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self' data:\n")
+    print(f"{len(pages)} pages written to {os.path.normpath(OUT)}")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loglight features</title>
+<meta name="description" content="Everything Loglight does: detection, highlighting, stack traces, navigation, filters, pattern grouping, table view, large-file mode and Copy Error for AI.">
+<link rel="canonical" href="https://loglight.pages.dev/features/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<main>
+<h1>Features</h1>
+<p>Everything below is free.</p>
+<h2>Reading logs</h2>
+<table>
+<tr><td>Format detection</td><td>12 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
+<tr><td>Highlighting</td><td>levels, exceptions, timestamps, threads and loggers; works in light and dark themes; every colour customisable</td></tr>
+<tr><td>Stack traces</td><td>folded after the first frames (number configurable); Ctrl/Cmd+click a frame opens the source line (Java/Kotlin, Python, JS/TS, PHP, C#, Go)</td></tr>
+<tr><td>Navigation</td><td>error/warning counts in the bar (click to jump), scrollbar marks, Next/Previous Problem, Next/Previous Error</td></tr>
+<tr><td>Console output</td><td>ANSI colour codes hidden and their colours applied</td></tr>
+<tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
+</table>
+<h2>Understanding errors</h2>
+<table>
+<tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
+<tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>
+<tr><td>Table view</td><td>one row per entry with time, level, thread, logger, message and JSON fields as columns; sortable; follows the file as it grows</td></tr>
+<tr><td>Large-file mode</td><td>logs too large for the editor (hundreds of MB or more) open in the table, which reads only what's on screen</td></tr>
+<tr><td>Copy Error for AI</td><td>the error, its stack trace and the lines before it, as a prompt for any AI chat, with emails, IPs, tokens, keys and card numbers masked; prompt template editable</td></tr>
+</table>
+<p><p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p></p>
+
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>

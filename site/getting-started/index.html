@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Loglight | Loglight</title>
+<meta name="description" content="Install Loglight, open a log, jump between errors, filter, and use the table view. Four steps.">
+<link rel="canonical" href="https://loglight.pages.dev/getting-started/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<main>
+<h1>Getting started</h1>
+<p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
+<h2>1. Open a log file</h2>
+<p>Open any <code>.log</code> file in the editor. Loglight detects the format from the first lines and shows it in the bar above the file, with the number of errors and warnings. If the guess is wrong, click <b>Re-detect</b>, or add your own format under <b>Settings</b> (link in the same bar).</p>
+<h2>2. Jump to the problems</h2>
+<p>Click the error or warning count in the bar to go to the next one. From the keyboard:</p>
+<table><tr><th>Action</th><th>Windows / Linux</th></tr>
+<tr><td>Next / Previous Problem (warning or error)</td><td><code>Alt+PageDown</code> / <code>Alt+PageUp</code></td></tr>
+<tr><td>Next / Previous Error</td><td><code>Ctrl+Alt+PageDown</code> / <code>Ctrl+Alt+PageUp</code></td></tr></table>
+<p>All of these are in the editor's right-click menu and can be changed under <b>Settings → Keymap</b>. Ctrl+click (Cmd+click on macOS) a stack frame to open the source line.</p>
+<h2>3. Filter, group and switch to the table</h2>
+<p>Open <b>View → Tool Windows → Loglight</b>. The <b>Filter</b> tab hides levels, text, loggers or threads (hidden lines fold into "⋯ N lines hidden by filter"). The <b>Patterns</b> tab groups repeating messages so you can see what's noisy. Switch the editor from <b>Text</b> to <b>Table</b> at the bottom of the editor for one row per entry, with JSON fields as columns.</p>
+<h2>4. Ask an AI about an error</h2>
+<p>Right-click an error line and choose <b>Copy Error for AI</b>. Loglight copies the entry, its stack trace and the lines before it as a prompt, with emails, IP addresses, tokens and keys masked. Paste it into any AI chat.</p>
+<h2 id="ideolog">Using Ideolog or another log plugin too?</h2>
+<p>Only one plugin can own <code>*.log</code>. Under <b>Settings → Editor → File Types</b>, select <b>Loglight Log</b> and make sure <code>*.log</code> is listed there.</p>
+<h2 id="other-files">Opening files that don't end in .log</h2>
+<p>From Loglight 0.3.2, rotated logs such as <code>app.log.1</code> or <code>app.log.2026-12-10</code>, and Tomcat's <code>catalina.out</code>, open in Loglight directly. For any other text file, such as <code>nohup.out</code>, right-click it and choose <b>Open as Loglight</b>; it stays that way after a restart.</p>
+<p>On 0.3.1 and earlier, add the pattern (for example <code>*.log.*</code>) to <b>Loglight Log</b> under <b>Settings → Editor → File Types</b>.</p>
+<h2>Settings</h2>
+<p><b>Settings → Tools → Loglight</b>: stack-trace folding, the bar on top of logs, custom formats with a live tester, and the Copy Error for AI prompt. Colours: <b>Settings → Editor → Color Scheme → Loglight</b>.</p>
+
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>
