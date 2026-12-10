@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loglight: log file viewer for IntelliJ IDEA, PyCharm and other JetBrains IDEs</title>
+<meta name="description" content="Loglight makes .log files readable in JetBrains IDEs: automatic format detection, coloured levels, folded and clickable stack traces, filters, a table view and large-file mode. Runs offline.">
+<link rel="canonical" href="https://loglight.pages.dev/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<main>
+<h1>Readable log files in your JetBrains IDE</h1>
+<p class="lead">Loglight is a log file viewer plugin for IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine and Android Studio (2025.2 and newer). Open a <code>.log</code> file and it's readable straight away: no regex setup, no restart, and the file stays editable.</p>
+<p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
+<h2>What you get</h2>
+<ul>
+<li><b>Automatic format detection</b> for 12 common formats, and your own formats with a live tester.</li>
+<li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
+<li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
+<li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
+<li><b>Pro, free during early access:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
+<li><b>Private:</b> no network connections, no telemetry, no account. <a href="/privacy/">Privacy policy</a></li>
+</ul>
+<h2>Supported log formats</h2>
+<ul class="grid"><li><a href="/formats/spring-boot/">Spring Boot</a></li><li><a href="/formats/logback-log4j/">Logback and Log4j</a></li><li><a href="/formats/java-util-logging/">java.util.logging</a></li><li><a href="/formats/python/">Python logging</a></li><li><a href="/formats/laravel-monolog/">Laravel and Monolog</a></li><li><a href="/formats/rails/">Ruby on Rails</a></li><li><a href="/formats/android-logcat/">Android logcat</a></li><li><a href="/formats/nginx-error/">nginx error log</a></li><li><a href="/formats/access-log/">Apache and nginx access logs</a></li><li><a href="/formats/logfmt/">logfmt (Go, logrus, slog)</a></li><li><a href="/formats/syslog/">syslog</a></li><li><a href="/formats/json-lines/">JSON lines</a></li><li><a href="/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/formats/log-exports/">Kibana, Datadog, Splunk exports<small>from 0.3.2</small></a></li></ul>
+<p>Not on the list? Lines that match no format still get timestamps and level words highlighted, and you can <a href="/formats/custom/">add your own format</a> in a minute.</p>
+
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>

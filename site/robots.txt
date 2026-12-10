@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loglight.pages.dev/sitemap.xml

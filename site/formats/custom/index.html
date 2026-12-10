@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your own log format to Loglight | Loglight</title>
+<meta name="description" content="Teach Loglight a new log format with one Java regular expression and named groups, tested live as you type.">
+<link rel="canonical" href="https://loglight.pages.dev/formats/custom/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<main>
+<p><a href="/formats/">← All formats</a></p>
+<h1>Your own log format</h1>
+<p class="lead">If your log uses a layout Loglight doesn't know, describe one line with a regular expression. The live tester shows what matched as you type.</p>
+<h2>Steps</h2>
+<ol>
+<li>Open <b>Settings → Tools → Loglight</b>.</li>
+<li>Under custom formats, click <b>+</b>. A starter pattern is filled in.</li>
+<li>Paste a few lines from your log into the test box.</li>
+<li>Edit the pattern until the tester shows each part in the right place. Click <b>OK</b>. Open logs update at once, with no restart.</li>
+</ol>
+<h2>Named groups</h2>
+<p>Patterns are Java regular expressions matched against a whole line. Name the parts you want highlighted:</p>
+<table><tr><th>Group</th><th>Used for</th></tr>
+<tr><td><code>(?&lt;time&gt;…)</code></td><td>timestamp (muted)</td></tr>
+<tr><td><code>(?&lt;level&gt;…)</code></td><td>level: colours, counts, Next/Previous Problem</td></tr>
+<tr><td><code>(?&lt;thread&gt;…)</code></td><td>thread (muted, filterable)</td></tr>
+<tr><td><code>(?&lt;logger&gt;…)</code></td><td>logger or class (filterable)</td></tr>
+<tr><td><code>(?&lt;msg&gt;…)</code></td><td>the message</td></tr></table>
+<h2>Example</h2>
+<p>For lines like these:</p>
+<pre><code>[28/11/2026 10:15:30.123] &lt;INFO&gt; (worker-1) billing.Invoice | Invoice 1001 created
+[28/11/2026 10:15:32.450] &lt;ERROR&gt; (worker-1) billing.Payment | Payment 1001 failed</code></pre>
+<p>use:</p>
+<pre><code>^\[(?&lt;time&gt;[^\]]+)\] &lt;(?&lt;level&gt;\w+)&gt; \((?&lt;thread&gt;[^)]+)\) (?&lt;logger&gt;\S+) \| (?&lt;msg&gt;.*)$</code></pre>
+<p>Custom formats are tried before the built-in ones. Stack traces under a matching line are still recognised and folded.</p>
+
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>

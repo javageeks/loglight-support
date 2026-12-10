@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Kibana, Datadog, Splunk and CloudWatch log exports in your IDE | Loglight</title>
+<meta name="description" content="Open CSV, NDJSON and JSON log exports from Kibana/Elasticsearch, Datadog, Splunk, CloudWatch Logs Insights and Grafana Loki as a readable log in a JetBrains IDE.">
+<link rel="canonical" href="https://loglight.pages.dev/formats/log-exports/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<main>
+<p><a href="/formats/">← All formats</a></p>
+<h1>Log exports from Kibana and other log tools</h1>
+<p class="note">Available from Loglight 0.3.2.</p>
+<p class="lead">Exported search results from your log platform open as a normal Loglight log: levels coloured, stack traces kept together, errors counted, and the export file left unchanged.</p>
+<h2>Supported exports</h2>
+<ul>
+<li>Kibana / Elastic: Discover CSV (picked columns or <code>_source</code>), NDJSON, Elasticsearch search responses and ES|QL responses</li>
+<li>Datadog Log Explorer CSV and JSON</li>
+<li>Splunk CSV and JSON</li>
+<li>CloudWatch Logs Insights CSV and JSON</li>
+<li>Grafana Loki JSON</li>
+</ul>
+<h2>How</h2>
+<ol>
+<li>Save the export into your project (or open it from disk).</li>
+<li>Right-click the file in the Project view or its editor tab and choose <b>Open in Loglight</b>, or click the link in the bar above the export.</li>
+</ol>
+<p>Columns such as <code>@timestamp</code>, <code>log.level</code>, <code>message</code> and <code>error.stack_trace</code> are mapped automatically. Multi-line stack traces are kept, and newest-first exports are put back in time order. The IDE's own CSV and JSON editors still open these files as before.</p>
+
+</main>
+<footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>
