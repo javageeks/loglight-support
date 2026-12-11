@@ -25,7 +25,7 @@ WARNING: Slow start</code></pre>
 <h2>What Loglight reads</h2>
 <p>time, logger and method (first line), level and message (second line).</p>
 <h2>Notes</h2>
-<ul><li>SEVERE is shown as an error, WARNING as a warning, and CONFIG/FINE/FINER/FINEST step back like DEBUG.</li><li>Known limit: each JUL record spans two lines, and Loglight currently counts them as two entries. A fix is planned.</li></ul>
+<ul><li>SEVERE is shown as an error, WARNING as a warning, and CONFIG/FINE/FINER/FINEST step back like DEBUG.</li><li>Each record's two lines count as one entry (from 0.3.2): one row in the Table tab, one count in the bar, and Copy Error for AI copies both lines with the stack trace.</li></ul>
 <h2>Try it</h2>
 <p>Install Loglight, then open your log. The bar above the file should say <b>java.util.logging</b>. If it doesn't, click <b>Re-detect</b>, or <a href="https://github.com/javageeks/loglight-support/issues/new">send us a few sample lines</a>.</p>
 <p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
