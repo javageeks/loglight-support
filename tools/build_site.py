@@ -2,14 +2,17 @@
 """Builds the Loglight docs site (static HTML) into ../site.
 
 Run from anywhere:  python3 tools/build_site.py
-Cloudflare Pages settings: build command empty, build output directory "site".
-Change BASE_URL if the Pages project gets a different address or a custom domain.
+Hosted on GitHub Pages by .github/workflows/pages.yml, which publishes the "site" folder on every push to main.
+If the address changes (custom domain), update BASE_URL and BASE_PATH.
 """
 import html
+import re
 import os
 from datetime import date
 
-BASE_URL = "https://loglight.pages.dev"
+BASE_URL = "https://javageeks.github.io/loglight-support"
+# Path the site is served under ("" at a domain root). Internal links are written as "/x/" and prefixed with this.
+BASE_PATH = "/loglight-support"
 MARKETPLACE = "https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer"
 ISSUES = "https://github.com/javageeks/loglight-support/issues"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
@@ -259,11 +262,17 @@ def page(path, title, description, body):
 </body>
 </html>
 """
+    doc = prefix_links(doc)
     target = os.path.join(OUT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8") as f:
         f.write(doc)
     return path
+
+
+def prefix_links(doc):
+    """Root-relative href/src ("/formats/") get BASE_PATH in front; full URLs and "//" are left alone."""
+    return re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{BASE_PATH}/', doc)
 
 
 def md_to_html(md):
@@ -481,24 +490,21 @@ def build():
 <h2>JetBrains</h2>
 <p>Installing and updating plugins through JetBrains Marketplace is handled by JetBrains under JetBrains' own privacy policy. If Loglight becomes a paid plugin, licences will be handled by JetBrains, and we may receive the order details JetBrains shares with plugin vendors (such as name, country and licence type), used only to provide the licence and support.</p>
 <h2>This website</h2>
-<p>This site uses no cookies, analytics or trackers. It is hosted on Cloudflare Pages, which processes standard request data (such as IP addresses) to serve and protect the site.</p>
+<p>This site uses no cookies, analytics or trackers. It is hosted on GitHub Pages, which processes standard request data (such as IP addresses) to serve and protect the site.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:hello.meensat@gmail.com">hello.meensat@gmail.com</a></p>
 """))
 
     # ---- 404, robots, sitemap, headers
     with open(os.path.join(OUT, "404.html"), "w") as f:
-        f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not found | Loglight</title>'
+        f.write(prefix_links(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not found | Loglight</title>'
                 f'<link rel="stylesheet" href="/style.css"></head><body><main><h1>Page not found</h1>'
-                f'<p><a href="/">Loglight docs home</a></p></main></body></html>\n')
+                f'<p><a href="/">Loglight docs home</a></p></main></body></html>\n'))
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{BASE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    with open(os.path.join(OUT, "_headers"), "w") as f:
-        f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-                "  Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self' data:\n")
     print(f"{len(pages)} pages written to {os.path.normpath(OUT)}")
 
 

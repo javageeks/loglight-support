@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://loglight.pages.dev/sitemap.xml
+Sitemap: https://javageeks.github.io/loglight-support/sitemap.xml
