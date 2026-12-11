@@ -72,7 +72,20 @@ WARNING: Slow start""",
         fields="time, logger and method (first line), level and message (second line)",
         notes=[
             "SEVERE is shown as an error, WARNING as a warning, and CONFIG/FINE/FINER/FINEST step back like DEBUG.",
-            "Known limit: each JUL record spans two lines, and Loglight currently counts them as two entries. A fix is planned.",
+            "Each record's two lines count as one entry (from 0.3.2): one row in the Table tab, one count in the bar, and Copy Error for AI copies both lines with the stack trace.",
+        ],
+    ),
+    dict(
+        slug="tomcat", shown="Tomcat (catalina.out)", name="Tomcat catalina.out",
+        title="Tomcat catalina.out log viewer for IntelliJ IDEA",
+        intro="Tomcat's default <code>catalina.out</code> layout is detected with no setup (from 0.3.2), and <code>catalina.out</code> opens in Loglight directly.",
+        sample="""10-Dec-2026 09:12:01.512 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.34
+10-Dec-2026 09:12:03.877 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start
+10-Dec-2026 09:12:03.880 WARNING [main] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [shop] appears to have started a thread named [pool-2] but has failed to stop it""",
+        fields="time, level, thread, logger, message",
+        notes=[
+            "SEVERE is shown as an error and WARNING as a warning.",
+            "Rotated Tomcat logs such as <code>catalina.2026-12-10.log</code> end in .log and open in Loglight as well.",
         ],
     ),
     dict(
@@ -319,7 +332,8 @@ def build():
 {install_block()}
 <h2>What you get</h2>
 <ul>
-<li><b>Automatic format detection</b> for 12 common formats, and your own formats with a live tester.</li>
+<li><b>Automatic format detection</b> for 13 common formats, and your own formats with a live tester.</li>
+<li><b>Rotated and other log files:</b> <code>app.log.1</code>, <code>app.log.2026-12-10</code>, <code>catalina.out</code> and <code>nohup.out</code> open in Loglight too; any other text file: right-click, Open as Loglight.</li>
 <li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
 <li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
 <li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
@@ -351,7 +365,7 @@ def build():
 <h2 id="ideolog">Using Ideolog or another log plugin too?</h2>
 <p>Only one plugin can own <code>*.log</code>. Under <b>Settings → Editor → File Types</b>, select <b>Loglight Log</b> and make sure <code>*.log</code> is listed there.</p>
 <h2 id="other-files">Opening files that don't end in .log</h2>
-<p>From Loglight 0.3.2, rotated logs such as <code>app.log.1</code> or <code>app.log.2026-12-10</code>, and Tomcat's <code>catalina.out</code>, open in Loglight directly. For any other text file, such as <code>nohup.out</code>, right-click it and choose <b>Open as Loglight</b>; it stays that way after a restart.</p>
+<p>From Loglight 0.3.2, rotated logs such as <code>app.log.1</code> or <code>app.log.2026-12-10</code>, and <code>.out</code> files such as Tomcat's <code>catalina.out</code> or <code>nohup.out</code>, open in Loglight directly. For any other text file, such as <code>server.txt</code>, right-click it and choose <b>Open as Loglight</b>; it stays that way after a restart.</p>
 <p>On 0.3.1 and earlier, add the pattern (for example <code>*.log.*</code>) to <b>Loglight Log</b> under <b>Settings → Editor → File Types</b>.</p>
 <h2>Settings</h2>
 <p><b>Settings → Tools → Loglight</b>: stack-trace folding, the bar on top of logs, custom formats with a live tester, and the Copy Error for AI prompt. Colours: <b>Settings → Editor → Color Scheme → Loglight</b>.</p>
@@ -449,7 +463,9 @@ def build():
 <p>Everything below is free.</p>
 <h2>Reading logs</h2>
 <table>
-<tr><td>Format detection</td><td>12 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
+<tr><td>Format detection</td><td>13 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
+<tr><td>Other file names</td><td>rotated logs (<code>app.log.1</code>, <code>app.log.2026-12-10</code>) and <code>.out</code> files open in Loglight; <i>Open as Loglight</i> for any other text file, <i>Open as Plain Text</i> to undo</td></tr>
+<tr><td>Log exports</td><td>Kibana/Elastic CSV and NDJSON, Elasticsearch responses, Datadog, Splunk, CloudWatch Logs Insights and Grafana Loki exports open as logs</td></tr>
 <tr><td>Highlighting</td><td>levels, exceptions, timestamps, threads and loggers; works in light and dark themes; every colour customisable</td></tr>
 <tr><td>Stack traces</td><td>folded after the first frames (number configurable); Ctrl/Cmd+click a frame opens the source line (Java/Kotlin, Python, JS/TS, PHP, C#, Go)</td></tr>
 <tr><td>Navigation</td><td>error/warning counts in the bar (click to jump), scrollbar marks, Next/Previous Problem, Next/Previous Error</td></tr>
