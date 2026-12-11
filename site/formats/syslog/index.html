@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>syslog viewer for JetBrains IDEs | Loglight</title>
 <meta name="description" content="Open syslog logs in a JetBrains IDE with automatic detection, coloured levels, folded stack traces and error navigation. No setup.">
-<link rel="canonical" href="https://loglight.pages.dev/formats/syslog/">
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://javageeks.github.io/loglight-support/formats/syslog/">
+<link rel="stylesheet" href="/loglight-support/style.css">
+<link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><div class="in"><a class="brand" href="/">Loglight</a><nav><a href="/getting-started/">Getting started</a><a href="/formats/">Formats</a><a href="/features/">Features</a><a href="/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<header><div class="in"><a class="brand" href="/loglight-support/">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
 <main>
-<p><a href="/formats/">← All formats</a></p>
+<p><a href="/loglight-support/formats/">← All formats</a></p>
 <h1>syslog logs</h1>
 <p class="lead">Classic BSD syslog lines, as in <code>/var/log/syslog</code> and <code>/var/log/messages</code>, are detected with no setup.</p>
 <h2>Example</h2>
@@ -22,13 +22,13 @@ Nov 28 10:15:32 web-1 kernel: [ 1234.5678] eth0: link down</code></pre>
 <h2>What Loglight reads</h2>
 <p>time, host, program and pid, message.</p>
 <h2>Notes</h2>
-<ul><li>syslog lines carry no level field, so Loglight looks for level words in the message (ERROR, WARN, <code>[error]</code>, <code>level=warn</code> and similar).</li><li>Rotated files such as <code>syslog.1</code> need to be opened as a log; see <a href="/getting-started/#other-files">opening other files</a>.</li></ul>
+<ul><li>syslog lines carry no level field, so Loglight looks for level words in the message (ERROR, WARN, <code>[error]</code>, <code>level=warn</code> and similar).</li><li>Rotated files such as <code>syslog.1</code> need to be opened as a log; see <a href="/loglight-support/getting-started/#other-files">opening other files</a>.</li></ul>
 <h2>Try it</h2>
 <p>Install Loglight, then open your log. The bar above the file should say <b>syslog</b>. If it doesn't, click <b>Re-detect</b>, or <a href="https://github.com/javageeks/loglight-support/issues/new">send us a few sample lines</a>.</p>
 <p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
 
 </main>
 <footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
-<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/privacy/">Privacy</a></div></footer>
+<a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/loglight-support/privacy/">Privacy</a> · <a href="/loglight-support/eula/">Licence (EULA)</a></div></footer>
 </body>
 </html>
