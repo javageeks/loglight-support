@@ -335,6 +335,10 @@ NAV = [("/getting-started/", "Getting started"), ("/formats/", "Formats"), ("/fe
        ("/privacy/", "Privacy"), (ISSUES, "Issues")]
 
 
+# Changes whenever the CSS changes, so browsers never pair new pages with a cached old stylesheet.
+CSS_VERSION = __import__("hashlib").sha1(CSS.encode()).hexdigest()[:8]
+
+
 def page(path, title, description, body, script=""):
     """path like '/formats/python/' ; writes site/formats/python/index.html"""
     nav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in NAV)
@@ -349,7 +353,7 @@ def page(path, title, description, body, script=""):
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{BASE_URL}{path}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Loglight">
