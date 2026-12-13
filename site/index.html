@@ -10,29 +10,68 @@
 <link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><div class="in"><a class="brand" href="/loglight-support/">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<header><div class="in"><a class="brand" href="/loglight-support/"><img src="/loglight-support/favicon.svg" width="26" height="26" alt="">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a><a class="nav-cta" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install</a></nav></div></header>
 <main>
+<section class="band hero"><div class="in">
+<p class="eyebrow">Free plugin for JetBrains IDEs</p>
 <h1>Readable log files in your JetBrains IDE</h1>
-<p class="lead">Loglight is a log file viewer plugin for IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine and Android Studio (2025.2 and newer). Open a <code>.log</code> file and it's readable straight away: no regex setup, no restart, and the file stays editable.</p>
-<p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
-<a class="video" href="https://youtu.be/ARADPmUerok"><img src="/loglight-support/img/demo-video.webp" width="1280" height="720" alt="Play the Loglight demo video on YouTube"></a><p><a href="https://youtu.be/ARADPmUerok">Watch the 1-minute demo on YouTube</a></p>
-<h2>What you get</h2>
-<ul>
-<li><b>Automatic format detection</b> for 13 common formats, and your own formats with a live tester.</li>
-<li><b>Rotated and other log files:</b> <code>app.log.1</code>, <code>app.log.2026-12-10</code>, <code>catalina.out</code> and <code>nohup.out</code> open in Loglight too; any other text file: right-click, Open as Loglight.</li>
-<li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
-<li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
-<li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
-<li><b>Understand errors:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/loglight-support/features/">All features</a></li>
-<li><b>Private:</b> no network connections, no telemetry, no account. <a href="/loglight-support/privacy/">Privacy policy</a></li>
-</ul>
-<figure><img src="/loglight-support/img/text-view.webp" width="1600" height="920" alt="A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts" loading="lazy"></figure>
+<p class="lead">Open a <code>.log</code> file and it's readable straight away: levels in colour, stack traces folded and clickable, errors counted and one click away. No regex setup, no restart, and nothing leaves your machine.</p>
+<p class="cta"><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a><a class="btn ghost" href="#demo">Watch the 1-minute demo</a></p>
+<p class="small">Works in <b>IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine</b> and <b>Android Studio</b>, 2025.2 and newer.</p>
+<div class="slides" data-slides aria-roledescription="carousel" aria-label="Screenshots"><div class="track" tabindex="0"><figure><img src="/loglight-support/img/text-view.webp" width="1600" height="920" alt="A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts"></figure><figure><img src="/loglight-support/img/table-big-file.webp" width="1600" height="920" alt="A 286 MB log with 1.8 million entries open in the Loglight table" loading="lazy"></figure><figure><img src="/loglight-support/img/filter.webp" width="1600" height="920" alt="The Loglight Filter panel with level checkboxes and text, logger and thread filters" loading="lazy"></figure><figure><img src="/loglight-support/img/patterns.webp" width="1600" height="920" alt="The Patterns tab grouping repeating errors with counts" loading="lazy"></figure><figure><img src="/loglight-support/img/copy-for-ai.webp" width="1600" height="920" alt="Copy Error for AI: the copied prompt with secrets masked" loading="lazy"></figure><figure><img src="/loglight-support/img/custom-format.webp" width="1600" height="920" alt="An unrecognised log: levels still highlighted, with Add a format in the bar" loading="lazy"></figure></div><button type="button" class="nav prev" aria-label="Previous screenshot">&#8249;</button><button type="button" class="nav next" aria-label="Next screenshot">&#8250;</button><div class="dots"><button type="button" aria-label="Screenshot 1"></button><button type="button" aria-label="Screenshot 2"></button><button type="button" aria-label="Screenshot 3"></button><button type="button" aria-label="Screenshot 4"></button><button type="button" aria-label="Screenshot 5"></button><button type="button" aria-label="Screenshot 6"></button></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 class="center" style="margin-top:0">What you get</h2>
+<p class="section-lead center">Everything is free. Formats are detected for you, and your own format takes a minute to add.</p>
+<div class="tiles">
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>Automatic format detection</h3><p>13 common formats, from Spring Boot and Logback to Python, Rails, nginx and JSON lines. Rotated logs and <code>catalina.out</code> too.</p></div>
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><h3>Jump straight to errors</h3><p>Error and warning counts in a bar above the log. Click a count to jump; marks on the scrollbar show where they are.</p></div>
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 8h6M7 14h9M7 20h4"/></svg></span><h3>Stack traces you can use</h3><p>Long traces fold. Ctrl+click (Cmd+click) a frame to open the source line, in Java, Kotlin, Python, JS/TS, PHP, C# and Go.</p></div>
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg></span><h3>Filters and patterns</h3><p>Filter by level, text, logger or thread. See which errors repeat, and how often, on the Patterns tab.</p></div>
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><h3>Hundreds of MB? No problem</h3><p>Logs too large for the editor open in a sortable table that reads only what's on screen, with JSON fields as columns.</p></div>
+<div class="tile"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><h3>Copy an error for AI</h3><p>The error, its stack trace and the lines before it, ready for any AI chat, with emails, IPs, tokens and keys masked.</p></div>
+</div>
+<p class="center" style="margin-top:22px"><a href="/loglight-support/features/">All features</a> · <a href="/loglight-support/privacy/">No network connections, no telemetry, no account</a></p>
+</div></section>
+
+<section class="band soft" id="demo"><div class="in">
+<h2 class="center" style="margin-top:0">See it in under a minute</h2>
+<p class="section-lead center">Open a log, jump to the error, copy it for AI, open a 286 MB file and filter it. The video opens on YouTube.</p>
+<a class="video" href="https://youtu.be/ARADPmUerok" aria-label="Play the Loglight demo video on YouTube"><img src="/loglight-support/img/demo-video.webp" width="1600" height="900" alt="Loglight demo video" loading="lazy"></a>
+</div></section>
+
 <h2>Supported log formats</h2>
 <ul class="grid"><li><a href="/loglight-support/formats/spring-boot/">Spring Boot</a></li><li><a href="/loglight-support/formats/logback-log4j/">Logback and Log4j</a></li><li><a href="/loglight-support/formats/java-util-logging/">java.util.logging</a></li><li><a href="/loglight-support/formats/tomcat/">Tomcat catalina.out</a></li><li><a href="/loglight-support/formats/python/">Python logging</a></li><li><a href="/loglight-support/formats/laravel-monolog/">Laravel and Monolog</a></li><li><a href="/loglight-support/formats/rails/">Ruby on Rails</a></li><li><a href="/loglight-support/formats/android-logcat/">Android logcat</a></li><li><a href="/loglight-support/formats/nginx-error/">nginx error log</a></li><li><a href="/loglight-support/formats/access-log/">Apache and nginx access logs</a></li><li><a href="/loglight-support/formats/logfmt/">logfmt (Go, logrus, slog)</a></li><li><a href="/loglight-support/formats/syslog/">syslog</a></li><li><a href="/loglight-support/formats/json-lines/">JSON lines</a></li><li><a href="/loglight-support/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/loglight-support/formats/log-exports/">Kibana, Datadog, Splunk exports<small>from 0.3.2</small></a></li></ul>
 <p>Not on the list? Lines that match no format still get timestamps and level words highlighted, and you can <a href="/loglight-support/formats/custom/">add your own format</a> in a minute.</p>
 
+<h2>Install in three steps</h2>
+<ol class="steps">
+<li>In your IDE, open <b>Settings → Plugins → Marketplace</b>.</li>
+<li>Search for <b>Loglight</b> and click <b>Install</b>.</li>
+<li>Open any <code>.log</code> file. That's it. <a href="/loglight-support/getting-started/">Getting started</a></li>
+</ol>
+<p class="center" style="margin-top:26px"><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p>
+
 </main>
 <footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
 <a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/loglight-support/privacy/">Privacy</a> · <a href="/loglight-support/eula/">Licence (EULA)</a></div></footer>
+<script>
+document.querySelectorAll('[data-slides]').forEach(function(root){
+  var track=root.querySelector('.track'),slides=track.children,dots=root.querySelectorAll('.dots button'),i=0,timer=null;
+  function go(n){i=(n+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'});mark();}
+  function mark(){dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  root.querySelector('.prev').onclick=function(){stop();go(i-1);};
+  root.querySelector('.next').onclick=function(){stop();go(i+1);};
+  dots.forEach(function(d,k){d.onclick=function(){stop();go(k);};});
+  track.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){stop();go(i+1);ev.preventDefault();}if(ev.key==='ArrowLeft'){stop();go(i-1);ev.preventDefault();}});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var n=Math.round(track.scrollLeft/track.clientWidth);if(n!==i){i=n;mark();}},80);});
+  ['pointerdown','wheel','touchstart'].forEach(function(ev){track.addEventListener(ev,stop,{passive:true});});
+  root.addEventListener('mouseenter',function(){root.dataset.hover=1;});root.addEventListener('mouseleave',function(){delete root.dataset.hover;});
+  mark();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){if(!root.dataset.hover&&!document.hidden)go(i+1);},5000);}
+});
+</script>
 </body>
 </html>

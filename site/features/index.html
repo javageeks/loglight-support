@@ -10,13 +10,45 @@
 <link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><div class="in"><a class="brand" href="/loglight-support/">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a></nav></div></header>
+<header><div class="in"><a class="brand" href="/loglight-support/"><img src="/loglight-support/favicon.svg" width="26" height="26" alt="">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a><a class="nav-cta" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install</a></nav></div></header>
 <main>
 <h1>Features</h1>
-<p>Everything below is free.</p>
-<a class="video" href="https://youtu.be/ARADPmUerok"><img src="/loglight-support/img/demo-video.webp" width="1280" height="720" alt="Play the Loglight demo video on YouTube"></a><p><a href="https://youtu.be/ARADPmUerok">Watch the 1-minute demo on YouTube</a></p>
-<h2>Reading logs</h2>
-<figure><img src="/loglight-support/img/text-view.webp" width="1600" height="920" alt="A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts"></figure>
+<p class="lead">Everything below is free. Click through the screenshots, or watch the <a href="https://youtu.be/ARADPmUerok">1-minute demo</a>.</p>
+<div class="wide" style="margin-top:28px;margin-bottom:8px"><div class="slides light" data-slides aria-roledescription="carousel" aria-label="Screenshots"><div class="track" tabindex="0"><figure><img src="/loglight-support/img/text-view.webp" width="1600" height="920" alt="A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts"></figure><figure><img src="/loglight-support/img/table-big-file.webp" width="1600" height="920" alt="A 286 MB log with 1.8 million entries open in the Loglight table" loading="lazy"></figure><figure><img src="/loglight-support/img/filter.webp" width="1600" height="920" alt="The Loglight Filter panel with level checkboxes and text, logger and thread filters" loading="lazy"></figure><figure><img src="/loglight-support/img/patterns.webp" width="1600" height="920" alt="The Patterns tab grouping repeating errors with counts" loading="lazy"></figure><figure><img src="/loglight-support/img/copy-for-ai.webp" width="1600" height="920" alt="Copy Error for AI: the copied prompt with secrets masked" loading="lazy"></figure><figure><img src="/loglight-support/img/custom-format.webp" width="1600" height="920" alt="An unrecognised log: levels still highlighted, with Add a format in the bar" loading="lazy"></figure></div><button type="button" class="nav prev" aria-label="Previous screenshot">&#8249;</button><button type="button" class="nav next" aria-label="Next screenshot">&#8250;</button><div class="dots"><button type="button" aria-label="Screenshot 1"></button><button type="button" aria-label="Screenshot 2"></button><button type="button" aria-label="Screenshot 3"></button><button type="button" aria-label="Screenshot 4"></button><button type="button" aria-label="Screenshot 5"></button><button type="button" aria-label="Screenshot 6"></button></div></div></div>
+
+<div class="wide">
+<div class="frow"><div class="txt"><h2>Readable the moment you open it</h2>
+<p>The format is detected and shown in a bar above the log, with the number of errors and warnings.</p>
+<ul><li>ERROR and WARN stand out, DEBUG and TRACE step back</li><li>Long stack traces fold; Ctrl/Cmd+click a frame opens the source</li><li>Click a count to jump to the next error or warning</li></ul></div>
+<figure class="shot"><img src="/loglight-support/img/text-view.webp" width="1600" height="920" alt="A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts"></figure></div>
+
+<div class="frow flip"><div class="txt"><h2>Filter by level, text, logger or thread</h2>
+<p>Hide what you don't need. Stack traces stay with their entry, and new lines are filtered as they arrive.</p>
+<ul><li>Plain text or <code>/regex/</code>, and text to exclude</li><li>Works in the text view and the table</li></ul></div>
+<figure class="shot"><img src="/loglight-support/img/filter.webp" width="1600" height="920" alt="The Loglight Filter panel with level checkboxes and text, logger and thread filters" loading="lazy"></figure></div>
+
+<div class="frow"><div class="txt"><h2>See which errors repeat</h2>
+<p>The Patterns tab groups repeating messages, such as "Order &lt;*&gt; not found" ×1,204, most frequent first.</p>
+<ul><li>Step through each occurrence</li><li>Hide a noisy pattern, or show only the one you care about</li></ul></div>
+<figure class="shot"><img src="/loglight-support/img/patterns.webp" width="1600" height="920" alt="The Patterns tab grouping repeating errors with counts" loading="lazy"></figure></div>
+
+<div class="frow flip"><div class="txt"><h2>Hundreds of MB? It opens in a table</h2>
+<p>Logs too large for the editor open in a sortable table that reads only what's on screen.</p>
+<ul><li>One row per entry: time, level, thread, logger, message</li><li>JSON fields become columns</li><li>Follows the file as it grows</li></ul></div>
+<figure class="shot"><img src="/loglight-support/img/table-big-file.webp" width="1600" height="920" alt="A 286 MB log with 1.8 million entries open in the Loglight table" loading="lazy"></figure></div>
+
+<div class="frow"><div class="txt"><h2>Copy an error for any AI chat</h2>
+<p>Right-click an error and choose Copy Error for AI. You get the error, its stack trace and the lines before it, as a ready prompt.</p>
+<ul><li>Emails, IPs, tokens, keys and card numbers masked</li><li>The prompt template is yours to edit</li></ul></div>
+<figure class="shot"><img src="/loglight-support/img/copy-for-ai.webp" width="1600" height="920" alt="Copy Error for AI: the copied prompt with secrets masked" loading="lazy"></figure></div>
+
+<div class="frow flip"><div class="txt"><h2>Any other format still works</h2>
+<p>Lines that match no format still get levels and timestamps highlighted. <a href="/loglight-support/formats/custom/">Add your own format</a> with one pattern and a live tester.</p></div>
+<figure class="shot"><img src="/loglight-support/img/custom-format.webp" width="1600" height="920" alt="An unrecognised log: levels still highlighted, with Add a format in the bar" loading="lazy"></figure></div>
+</div>
+
+<h2>All the details</h2>
+<h3 style="margin-top:20px">Reading logs</h3>
 <table>
 <tr><td>Format detection</td><td>13 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
 <tr><td>Other file names</td><td>rotated logs (<code>app.log.1</code>, <code>app.log.2026-12-10</code>) and <code>.out</code> files open in Loglight; <i>Open as Loglight</i> for any other text file, <i>Open as Plain Text</i> to undo</td></tr>
@@ -27,11 +59,7 @@
 <tr><td>Console output</td><td>ANSI colour codes hidden and their colours applied</td></tr>
 <tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
 </table>
-<h2>Understanding errors</h2>
-<figure><img src="/loglight-support/img/filter.webp" width="1600" height="920" alt="The Loglight Filter panel with level checkboxes and text, logger and thread filters" loading="lazy"></figure>
-<figure><img src="/loglight-support/img/patterns.webp" width="1600" height="920" alt="The Patterns tab grouping repeating errors with counts" loading="lazy"></figure>
-<figure><img src="/loglight-support/img/table-big-file.webp" width="1600" height="920" alt="A 286 MB log with 1.8 million entries open in the Loglight table" loading="lazy"></figure>
-<figure><img src="/loglight-support/img/copy-for-ai.webp" width="1600" height="920" alt="Copy Error for AI: the copied prompt with secrets masked" loading="lazy"></figure>
+<h3 style="margin-top:28px">Understanding errors</h3>
 <table>
 <tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
 <tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>
@@ -39,10 +67,27 @@
 <tr><td>Large-file mode</td><td>logs too large for the editor (hundreds of MB or more) open in the table, which reads only what's on screen</td></tr>
 <tr><td>Copy Error for AI</td><td>the error, its stack trace and the lines before it, as a prompt for any AI chat, with emails, IPs, tokens, keys and card numbers masked; prompt template editable</td></tr>
 </table>
-<p><p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p></p>
+<p><a class="btn" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Get Loglight from JetBrains Marketplace</a></p><p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.</p>
 
 </main>
 <footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
 <a href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install from JetBrains Marketplace</a> · <a href="https://github.com/javageeks/loglight-support/issues">Report a problem</a> · <a href="/loglight-support/privacy/">Privacy</a> · <a href="/loglight-support/eula/">Licence (EULA)</a></div></footer>
+<script>
+document.querySelectorAll('[data-slides]').forEach(function(root){
+  var track=root.querySelector('.track'),slides=track.children,dots=root.querySelectorAll('.dots button'),i=0,timer=null;
+  function go(n){i=(n+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'});mark();}
+  function mark(){dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  root.querySelector('.prev').onclick=function(){stop();go(i-1);};
+  root.querySelector('.next').onclick=function(){stop();go(i+1);};
+  dots.forEach(function(d,k){d.onclick=function(){stop();go(k);};});
+  track.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){stop();go(i+1);ev.preventDefault();}if(ev.key==='ArrowLeft'){stop();go(i-1);ev.preventDefault();}});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var n=Math.round(track.scrollLeft/track.clientWidth);if(n!==i){i=n;mark();}},80);});
+  ['pointerdown','wheel','touchstart'].forEach(function(ev){track.addEventListener(ev,stop,{passive:true});});
+  root.addEventListener('mouseenter',function(){root.dataset.hover=1;});root.addEventListener('mouseleave',function(){delete root.dataset.hover;});
+  mark();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){if(!root.dataset.hover&&!document.hidden)go(i+1);},5000);}
+});
+</script>
 </body>
 </html>
