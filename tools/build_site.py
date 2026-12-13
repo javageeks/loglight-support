@@ -216,45 +216,128 @@ EXTRA_FORMAT_PAGES = [
 
 # ---------------------------------------------------------------- layout
 CSS = """
-:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--line:#d1d9e0;--accent:#c2410c;--code:#f6f8fa;--err:#cf222e;--warn:#9a6700}
-@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--line:#30363d;--accent:#fb923c;--code:#161b22;--err:#ff7b72;--warn:#d29922}}
+:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--soft:#f6f8fa;--line:#d8dee4;--accent:#c2410c;--accent-2:#ea580c;--code:#f3f4f6;--err:#cf222e;--warn:#9a6700;--hero:#16191d;--hero-fg:#f0f3f6;--hero-muted:#a8b1bb;--shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--soft:#151b23;--line:#2b323b;--accent:#fb923c;--accent-2:#fdba74;--code:#161b22;--err:#ff7b72;--warn:#d29922;--hero:#080b0f;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5)}}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-header{border-bottom:1px solid var(--line)}
-header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 20px}
-header .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:56px}
-header .brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;margin-right:auto}
-header nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+img{max-width:100%;height:auto}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid var(--line)}
+header .in,main,footer .in{max-width:820px;margin:0 auto;padding:0 20px}
+header .in{max-width:1160px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:60px}
+header .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
 header nav a{color:var(--muted);text-decoration:none;font-size:15px}
 header nav a:hover{color:var(--fg)}
-main{padding-top:28px;padding-bottom:40px}
-h1{font-size:30px;line-height:1.25;margin:0 0 12px}
-h2{font-size:21px;margin:34px 0 10px}
-p.lead{font-size:18px;color:var(--muted);margin-top:0}
-code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 4px;border-radius:4px}
-pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto}
+header nav a.nav-cta{color:#fff;background:var(--accent);padding:6px 14px;border-radius:999px;font-weight:600}
+@media (prefers-color-scheme:dark){header nav a.nav-cta{color:#111}}
+header nav a.nav-cta:hover{color:#fff;filter:brightness(1.08)}
+
+main{padding-top:32px;padding-bottom:56px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin:44px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p.lead{font-size:19px;color:var(--muted);margin-top:0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}
 pre code{background:none;padding:0;font-size:13px;white-space:pre}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;text-decoration:none;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;padding:0;list-style:none}
-.grid li a{display:block;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none;color:var(--fg)}
-.grid li a:hover{border-color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid transparent}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.grid li a{display:block;height:100%;border:1px solid var(--line);border-radius:8px;padding:11px 14px;text-decoration:none;color:var(--fg);background:var(--bg);transition:border-color .15s,transform .15s}
+.grid li a:hover{border-color:var(--accent);transform:translateY(-1px)}
 .grid li small{display:block;color:var(--muted)}
 .note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--muted)}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-figure{margin:18px 0}figure img,.video img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-.video{display:block;position:relative;margin:22px 0 6px}.video:hover img{border-color:var(--accent)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .in{padding-top:16px;padding-bottom:24px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap;width:1%}
+@media (max-width:600px){td:first-child{white-space:normal}}
+
+/* full-width bands and wide blocks inside the narrow column */
+.band{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:56px 20px}
+.band>.in{max-width:1160px;margin:0 auto}
+.band.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wide{width:min(1160px,100vw - 40px);margin-left:50%;transform:translateX(-50%)}
+.center{text-align:center}
+.section-lead{color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 28px}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 50% -10%,rgba(234,88,12,.28),transparent 60%),var(--hero);color:var(--hero-fg);margin-top:-32px;padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:820px;margin:0 auto 16px;text-align:center}
+.hero .lead{color:var(--hero-muted);max-width:720px;margin:0 auto 26px;text-align:center}
+.hero .eyebrow{text-align:center;color:#fdba74;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 40px}
+.hero .cta .btn{color:#fff}
+.hero .cta .btn.ghost{color:var(--hero-fg)}
+.hero .small{color:var(--hero-muted);font-size:14px;text-align:center;margin:-26px 0 40px}
+.hero .small b{color:var(--hero-fg)}
+.hero code{background:rgba(255,255,255,.12);color:var(--hero-fg)}
+
+/* slideshow */
+.slides{position:relative;max-width:1100px;margin:0 auto}
+.slides .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:12px;box-shadow:var(--shadow);scrollbar-width:none;background:#1f2328}
+.slides .track::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center}
+.slides figure img{display:block;width:100%;height:auto}
+.slides .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,20,24,.72);color:#fff;font-size:24px;line-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slides .nav:hover{background:var(--accent)}
+.slides .prev{left:12px}.slides .next{right:12px}
+.slides .dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.slides .dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}
+.slides .dots button[aria-current="true"]{background:#fb923c;width:28px;border-radius:5px}
+.slides.light .dots button{background:var(--line)}
+.slides.light .dots button[aria-current="true"]{background:var(--accent)}
+@media (max-width:640px){.slides .nav{display:none}}
+
+/* feature tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px}
+.tile .ico{width:38px;height:38px;border-radius:10px;background:rgba(234,88,12,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+
+/* video */
+.video{display:block;position:relative;max-width:960px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.video img{display:block;width:100%;height:auto;transition:transform .3s}
+.video:hover img{transform:scale(1.015)}
+
+/* screenshot figures */
+.shot{margin:22px 0}
+.shot img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+
+/* features: text beside image */
+.frow{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr);gap:40px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.frow.flip{grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}
+.frow.flip .txt{order:2}
+.frow h2{margin:0 0 10px}
+.frow p{color:var(--muted);margin:0 0 10px}
+.frow ul{margin:0;padding-left:20px;color:var(--muted)}
+.frow .shot{margin:0}
+@media (max-width:860px){.frow,.frow.flip{grid-template-columns:1fr;gap:18px}.frow.flip .txt{order:0}}
+
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.steps li::before{content:counter(s);display:flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:8px}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:var(--soft)}
+footer .in{max-width:1160px;padding-top:20px;padding-bottom:28px}
+@media (max-width:600px){header nav a:nth-child(4),header nav a:nth-child(5){display:none}header nav{gap:4px 14px}h1{font-size:28px}.band{padding:40px 16px}.hero{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){html,.slides .track{scroll-behavior:auto}.video img,.grid li a{transition:none}}
 """
 
 NAV = [("/getting-started/", "Getting started"), ("/formats/", "Formats"), ("/features/", "Features"),
        ("/privacy/", "Privacy"), (ISSUES, "Issues")]
 
 
-def page(path, title, description, body):
+def page(path, title, description, body, script=""):
     """path like '/formats/python/' ; writes site/formats/python/index.html"""
     nav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in NAV)
+    if script:
+        script = f"<script>{script}</script>\n"
     full_title = title if title.startswith("Loglight") else f"{title} | Loglight"
     doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -268,13 +351,13 @@ def page(path, title, description, body):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-<header><div class="in"><a class="brand" href="/">Loglight</a><nav>{nav}</nav></div></header>
+<header><div class="in"><a class="brand" href="/"><img src="/favicon.svg" width="26" height="26" alt="">Loglight</a><nav>{nav}<a class="nav-cta" href="{MARKETPLACE}">Install</a></nav></div></header>
 <main>
 {body}
 </main>
 <footer><div class="in">Loglight is a log file viewer plugin for JetBrains IDEs by javageeks.
 <a href="{MARKETPLACE}">Install from JetBrains Marketplace</a> · <a href="{ISSUES}">Report a problem</a> · <a href="/privacy/">Privacy</a> · <a href="/eula/">Licence (EULA)</a></div></footer>
-</body>
+{script}</body>
 </html>
 """
     doc = prefix_links(doc)
@@ -309,17 +392,73 @@ def md_to_html(md):
 
 DEMO_VIDEO = "https://youtu.be/ARADPmUerok"
 
+# The six Marketplace screenshots (site/img/<name>.webp, 1600x920, caption bar built in).
+SHOTS = [
+    ("text-view", "A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts"),
+    ("table-big-file", "A 286 MB log with 1.8 million entries open in the Loglight table"),
+    ("filter", "The Loglight Filter panel with level checkboxes and text, logger and thread filters"),
+    ("patterns", "The Patterns tab grouping repeating errors with counts"),
+    ("copy-for-ai", "Copy Error for AI: the copied prompt with secrets masked"),
+    ("custom-format", "An unrecognised log: levels still highlighted, with Add a format in the bar"),
+]
+SHOT_ALT = dict(SHOTS)
 
-def shot(name, alt, lazy=True):
-    return (f'<figure><img src="/img/{name}.webp" width="1600" height="920" alt="{e(alt)}"'
+
+def shot(name, lazy=True):
+    return (f'<figure class="shot"><img src="/img/{name}.webp" width="1600" height="920" alt="{e(SHOT_ALT[name])}"'
             + (' loading="lazy"' if lazy else '') + '></figure>')
 
 
+def slideshow(light=False):
+    figs = "".join(
+        f'<figure><img src="/img/{n}.webp" width="1600" height="920" alt="{e(a)}"'
+        + ('' if i == 0 else ' loading="lazy"') + '></figure>' for i, (n, a) in enumerate(SHOTS))
+    dots = "".join(f'<button type="button" aria-label="Screenshot {i + 1}"></button>' for i in range(len(SHOTS)))
+    return (f'<div class="slides{" light" if light else ""}" data-slides aria-roledescription="carousel" aria-label="Screenshots">'
+            f'<div class="track" tabindex="0">{figs}</div>'
+            '<button type="button" class="nav prev" aria-label="Previous screenshot">&#8249;</button>'
+            '<button type="button" class="nav next" aria-label="Next screenshot">&#8250;</button>'
+            f'<div class="dots">{dots}</div></div>')
+
+
+# Slideshow behaviour: arrows, dots, keyboard, autoplay every 5 s that stops once the visitor
+# interacts (and never runs with reduced motion). Without JavaScript the strip still scrolls.
+SLIDES_JS = """
+document.querySelectorAll('[data-slides]').forEach(function(root){
+  var track=root.querySelector('.track'),slides=track.children,dots=root.querySelectorAll('.dots button'),i=0,timer=null;
+  function go(n){i=(n+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'});mark();}
+  function mark(){dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  root.querySelector('.prev').onclick=function(){stop();go(i-1);};
+  root.querySelector('.next').onclick=function(){stop();go(i+1);};
+  dots.forEach(function(d,k){d.onclick=function(){stop();go(k);};});
+  track.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight'){stop();go(i+1);ev.preventDefault();}if(ev.key==='ArrowLeft'){stop();go(i-1);ev.preventDefault();}});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var n=Math.round(track.scrollLeft/track.clientWidth);if(n!==i){i=n;mark();}},80);});
+  ['pointerdown','wheel','touchstart'].forEach(function(ev){track.addEventListener(ev,stop,{passive:true});});
+  root.addEventListener('mouseenter',function(){root.dataset.hover=1;});root.addEventListener('mouseleave',function(){delete root.dataset.hover;});
+  mark();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){if(!root.dataset.hover&&!document.hidden)go(i+1);},5000);}
+});
+"""
+
+
 def video_link():
-    # A plain link, not an embed: nothing from YouTube loads on this site.
-    return (f'<a class="video" href="{DEMO_VIDEO}"><img src="/img/demo-video.webp" width="1280" height="720" '
-            'alt="Play the Loglight demo video on YouTube"></a>'
-            f'<p><a href="{DEMO_VIDEO}">Watch the 1-minute demo on YouTube</a></p>')
+    # A plain link with a poster, not an embed: nothing from YouTube loads on this site.
+    return (f'<a class="video" href="{DEMO_VIDEO}" aria-label="Play the Loglight demo video on YouTube">'
+            '<img src="/img/demo-video.webp" width="1600" height="900" alt="Loglight demo video" loading="lazy"></a>')
+
+
+def icon(kind):
+    paths = {
+        "detect": '<path d="M4 6h16M4 12h10M4 18h13"/>',
+        "jump": '<path d="M12 5v14M5 12l7 7 7-7"/>',
+        "trace": '<path d="M7 4v16M7 8h6M7 14h9M7 20h4"/>',
+        "filter": '<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',
+        "big": '<path d="M4 4h16v16H4zM4 10h16M10 10v10"/>',
+        "ai": '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+    }
+    return ('<span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths[kind]}</svg></span>')
 
 
 def install_block():
@@ -344,25 +483,48 @@ def build():
     # ---- home
     pages.append(page("/", "Loglight: log file viewer for IntelliJ IDEA, PyCharm and other JetBrains IDEs",
         "Loglight makes .log files readable in JetBrains IDEs: automatic format detection, coloured levels, folded and clickable stack traces, filters, a table view and large-file mode. Runs offline.",
-        f"""<h1>Readable log files in your JetBrains IDE</h1>
-<p class="lead">Loglight is a log file viewer plugin for IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine and Android Studio (2025.2 and newer). Open a <code>.log</code> file and it's readable straight away: no regex setup, no restart, and the file stays editable.</p>
-{install_block()}
+        f"""<section class="band hero"><div class="in">
+<p class="eyebrow">Free plugin for JetBrains IDEs</p>
+<h1>Readable log files in your JetBrains IDE</h1>
+<p class="lead">Open a <code>.log</code> file and it's readable straight away: levels in colour, stack traces folded and clickable, errors counted and one click away. No regex setup, no restart, and nothing leaves your machine.</p>
+<p class="cta"><a class="btn" href="{MARKETPLACE}">Install from JetBrains Marketplace</a><a class="btn ghost" href="#demo">Watch the 1-minute demo</a></p>
+<p class="small">Works in <b>IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine</b> and <b>Android Studio</b>, 2025.2 and newer.</p>
+{slideshow()}
+</div></section>
+
+<section class="band"><div class="in">
+<h2 class="center" style="margin-top:0">What you get</h2>
+<p class="section-lead center">Everything is free. Formats are detected for you, and your own format takes a minute to add.</p>
+<div class="tiles">
+<div class="tile">{icon("detect")}<h3>Automatic format detection</h3><p>13 common formats, from Spring Boot and Logback to Python, Rails, nginx and JSON lines. Rotated logs and <code>catalina.out</code> too.</p></div>
+<div class="tile">{icon("jump")}<h3>Jump straight to errors</h3><p>Error and warning counts in a bar above the log. Click a count to jump; marks on the scrollbar show where they are.</p></div>
+<div class="tile">{icon("trace")}<h3>Stack traces you can use</h3><p>Long traces fold. Ctrl+click (Cmd+click) a frame to open the source line, in Java, Kotlin, Python, JS/TS, PHP, C# and Go.</p></div>
+<div class="tile">{icon("filter")}<h3>Filters and patterns</h3><p>Filter by level, text, logger or thread. See which errors repeat, and how often, on the Patterns tab.</p></div>
+<div class="tile">{icon("big")}<h3>Hundreds of MB? No problem</h3><p>Logs too large for the editor open in a sortable table that reads only what's on screen, with JSON fields as columns.</p></div>
+<div class="tile">{icon("ai")}<h3>Copy an error for AI</h3><p>The error, its stack trace and the lines before it, ready for any AI chat, with emails, IPs, tokens and keys masked.</p></div>
+</div>
+<p class="center" style="margin-top:22px"><a href="/features/">All features</a> · <a href="/privacy/">No network connections, no telemetry, no account</a></p>
+</div></section>
+
+<section class="band soft" id="demo"><div class="in">
+<h2 class="center" style="margin-top:0">See it in under a minute</h2>
+<p class="section-lead center">Open a log, jump to the error, copy it for AI, open a 286 MB file and filter it. The video opens on YouTube.</p>
 {video_link()}
-<h2>What you get</h2>
-<ul>
-<li><b>Automatic format detection</b> for 13 common formats, and your own formats with a live tester.</li>
-<li><b>Rotated and other log files:</b> <code>app.log.1</code>, <code>app.log.2026-12-10</code>, <code>catalina.out</code> and <code>nohup.out</code> open in Loglight too; any other text file: right-click, Open as Loglight.</li>
-<li><b>Colours that mean something:</b> ERROR and WARN stand out, DEBUG and TRACE step back.</li>
-<li><b>Stack traces you can use:</b> long traces fold; Ctrl+click (Cmd+click) a frame to open the source line. Java/Kotlin, Python, JavaScript/TypeScript, PHP, C# and Go.</li>
-<li><b>Error and warning counts</b> in a bar above the log; click a count to jump. Marks on the scrollbar, Next/Previous Problem and Next/Previous Error.</li>
-<li><b>Understand errors:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
-<li><b>Private:</b> no network connections, no telemetry, no account. <a href="/privacy/">Privacy policy</a></li>
-</ul>
-{shot("text-view", "A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts", lazy=True)}
+</div></section>
+
 <h2>Supported log formats</h2>
 <ul class="grid">{format_list}<li><a href="/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/formats/log-exports/">Kibana, Datadog, Splunk exports<small>from 0.3.2</small></a></li></ul>
 <p>Not on the list? Lines that match no format still get timestamps and level words highlighted, and you can <a href="/formats/custom/">add your own format</a> in a minute.</p>
-"""))
+
+<h2>Install in three steps</h2>
+<ol class="steps">
+<li>In your IDE, open <b>Settings → Plugins → Marketplace</b>.</li>
+<li>Search for <b>Loglight</b> and click <b>Install</b>.</li>
+<li>Open any <code>.log</code> file. That's it. <a href="/getting-started/">Getting started</a></li>
+</ol>
+<p class="center" style="margin-top:26px"><a class="btn" href="{MARKETPLACE}">Get Loglight from JetBrains Marketplace</a></p>
+""", script=SLIDES_JS))
+
 
     # ---- getting started
     pages.append(page("/getting-started/", "Getting started with Loglight",
@@ -435,7 +597,7 @@ def build():
 <li>Paste a few lines from your log into the test box.</li>
 <li>Edit the pattern until the tester shows each part in the right place. Click <b>OK</b>. Open logs update at once, with no restart.</li>
 </ol>
-{shot("custom-format", "An unrecognised log: levels still highlighted, with Add a format in the bar")}
+{shot("custom-format")}
 <h2>Named groups</h2>
 <p>Patterns are Java regular expressions matched against a whole line. Name the parts you want highlighted:</p>
 <table><tr><th>Group</th><th>Used for</th></tr>
@@ -480,10 +642,42 @@ def build():
     pages.append(page("/features/", "Loglight features",
         "Everything Loglight does: detection, highlighting, stack traces, navigation, filters, pattern grouping, table view, large-file mode and Copy Error for AI.",
         f"""<h1>Features</h1>
-<p>Everything below is free.</p>
-{video_link()}
-<h2>Reading logs</h2>
-{shot("text-view", "A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts", lazy=False)}
+<p class="lead">Everything below is free. Click through the screenshots, or watch the <a href="{DEMO_VIDEO}">1-minute demo</a>.</p>
+<div class="wide" style="margin-top:28px;margin-bottom:8px">{slideshow(light=True)}</div>
+
+<div class="wide">
+<div class="frow"><div class="txt"><h2>Readable the moment you open it</h2>
+<p>The format is detected and shown in a bar above the log, with the number of errors and warnings.</p>
+<ul><li>ERROR and WARN stand out, DEBUG and TRACE step back</li><li>Long stack traces fold; Ctrl/Cmd+click a frame opens the source</li><li>Click a count to jump to the next error or warning</li></ul></div>
+{shot("text-view", lazy=False)}</div>
+
+<div class="frow flip"><div class="txt"><h2>Filter by level, text, logger or thread</h2>
+<p>Hide what you don't need. Stack traces stay with their entry, and new lines are filtered as they arrive.</p>
+<ul><li>Plain text or <code>/regex/</code>, and text to exclude</li><li>Works in the text view and the table</li></ul></div>
+{shot("filter")}</div>
+
+<div class="frow"><div class="txt"><h2>See which errors repeat</h2>
+<p>The Patterns tab groups repeating messages, such as "Order &lt;*&gt; not found" ×1,204, most frequent first.</p>
+<ul><li>Step through each occurrence</li><li>Hide a noisy pattern, or show only the one you care about</li></ul></div>
+{shot("patterns")}</div>
+
+<div class="frow flip"><div class="txt"><h2>Hundreds of MB? It opens in a table</h2>
+<p>Logs too large for the editor open in a sortable table that reads only what's on screen.</p>
+<ul><li>One row per entry: time, level, thread, logger, message</li><li>JSON fields become columns</li><li>Follows the file as it grows</li></ul></div>
+{shot("table-big-file")}</div>
+
+<div class="frow"><div class="txt"><h2>Copy an error for any AI chat</h2>
+<p>Right-click an error and choose Copy Error for AI. You get the error, its stack trace and the lines before it, as a ready prompt.</p>
+<ul><li>Emails, IPs, tokens, keys and card numbers masked</li><li>The prompt template is yours to edit</li></ul></div>
+{shot("copy-for-ai")}</div>
+
+<div class="frow flip"><div class="txt"><h2>Any other format still works</h2>
+<p>Lines that match no format still get levels and timestamps highlighted. <a href="/formats/custom/">Add your own format</a> with one pattern and a live tester.</p></div>
+{shot("custom-format")}</div>
+</div>
+
+<h2>All the details</h2>
+<h3 style="margin-top:20px">Reading logs</h3>
 <table>
 <tr><td>Format detection</td><td>13 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
 <tr><td>Other file names</td><td>rotated logs (<code>app.log.1</code>, <code>app.log.2026-12-10</code>) and <code>.out</code> files open in Loglight; <i>Open as Loglight</i> for any other text file, <i>Open as Plain Text</i> to undo</td></tr>
@@ -494,11 +688,7 @@ def build():
 <tr><td>Console output</td><td>ANSI colour codes hidden and their colours applied</td></tr>
 <tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
 </table>
-<h2>Understanding errors</h2>
-{shot("filter", "The Loglight Filter panel with level checkboxes and text, logger and thread filters")}
-{shot("patterns", "The Patterns tab grouping repeating errors with counts")}
-{shot("table-big-file", "A 286 MB log with 1.8 million entries open in the Loglight table")}
-{shot("copy-for-ai", "Copy Error for AI: the copied prompt with secrets masked")}
+<h3 style="margin-top:28px">Understanding errors</h3>
 <table>
 <tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
 <tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>
@@ -506,8 +696,9 @@ def build():
 <tr><td>Large-file mode</td><td>logs too large for the editor (hundreds of MB or more) open in the table, which reads only what's on screen</td></tr>
 <tr><td>Copy Error for AI</td><td>the error, its stack trace and the lines before it, as a prompt for any AI chat, with emails, IPs, tokens, keys and card numbers masked; prompt template editable</td></tr>
 </table>
-<p>{install_block()}</p>
-"""))
+{install_block()}
+""", script=SLIDES_JS))
+
 
     # ---- EULA, generated from EULA.md so the two never differ
     pages.append(page("/eula/", "Loglight End User License Agreement",
