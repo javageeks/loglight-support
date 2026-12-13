@@ -24,5 +24,7 @@ pre code{background:none;padding:0;font-size:13px;white-space:pre}
 .grid li small{display:block;color:var(--muted)}
 .note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--muted)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+figure{margin:18px 0}figure img,.video img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.video{display:block;position:relative;margin:22px 0 6px}.video:hover img{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .in{padding-top:16px;padding-bottom:24px}
