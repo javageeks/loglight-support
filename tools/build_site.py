@@ -242,6 +242,8 @@ pre code{background:none;padding:0;font-size:13px;white-space:pre}
 .grid li small{display:block;color:var(--muted)}
 .note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--muted)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+figure{margin:18px 0}figure img,.video img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.video{display:block;position:relative;margin:22px 0 6px}.video:hover img{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .in{padding-top:16px;padding-bottom:24px}
 """
@@ -305,6 +307,21 @@ def md_to_html(md):
     return "\n".join(out)
 
 
+DEMO_VIDEO = "https://youtu.be/ARADPmUerok"
+
+
+def shot(name, alt, lazy=True):
+    return (f'<figure><img src="/img/{name}.webp" width="1600" height="920" alt="{e(alt)}"'
+            + (' loading="lazy"' if lazy else '') + '></figure>')
+
+
+def video_link():
+    # A plain link, not an embed: nothing from YouTube loads on this site.
+    return (f'<a class="video" href="{DEMO_VIDEO}"><img src="/img/demo-video.webp" width="1280" height="720" '
+            'alt="Play the Loglight demo video on YouTube"></a>'
+            f'<p><a href="{DEMO_VIDEO}">Watch the 1-minute demo on YouTube</a></p>')
+
+
 def install_block():
     return (f'<p><a class="btn" href="{MARKETPLACE}">Get Loglight from JetBrains Marketplace</a></p>'
             '<p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.'
@@ -330,6 +347,7 @@ def build():
         f"""<h1>Readable log files in your JetBrains IDE</h1>
 <p class="lead">Loglight is a log file viewer plugin for IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine and Android Studio (2025.2 and newer). Open a <code>.log</code> file and it's readable straight away: no regex setup, no restart, and the file stays editable.</p>
 {install_block()}
+{video_link()}
 <h2>What you get</h2>
 <ul>
 <li><b>Automatic format detection</b> for 13 common formats, and your own formats with a live tester.</li>
@@ -340,6 +358,7 @@ def build():
 <li><b>Understand errors:</b> filters, repeating-pattern groups, a sortable table with JSON columns, large-file mode for logs of hundreds of MB, and Copy Error for AI with secrets masked. <a href="/features/">All features</a></li>
 <li><b>Private:</b> no network connections, no telemetry, no account. <a href="/privacy/">Privacy policy</a></li>
 </ul>
+{shot("text-view", "A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts", lazy=True)}
 <h2>Supported log formats</h2>
 <ul class="grid">{format_list}<li><a href="/formats/custom/">Your own format<small>pattern + live tester</small></a></li><li><a href="/formats/log-exports/">Kibana, Datadog, Splunk exports<small>from 0.3.2</small></a></li></ul>
 <p>Not on the list? Lines that match no format still get timestamps and level words highlighted, and you can <a href="/formats/custom/">add your own format</a> in a minute.</p>
@@ -416,6 +435,7 @@ def build():
 <li>Paste a few lines from your log into the test box.</li>
 <li>Edit the pattern until the tester shows each part in the right place. Click <b>OK</b>. Open logs update at once, with no restart.</li>
 </ol>
+{shot("custom-format", "An unrecognised log: levels still highlighted, with Add a format in the bar")}
 <h2>Named groups</h2>
 <p>Patterns are Java regular expressions matched against a whole line. Name the parts you want highlighted:</p>
 <table><tr><th>Group</th><th>Used for</th></tr>
@@ -461,7 +481,9 @@ def build():
         "Everything Loglight does: detection, highlighting, stack traces, navigation, filters, pattern grouping, table view, large-file mode and Copy Error for AI.",
         f"""<h1>Features</h1>
 <p>Everything below is free.</p>
+{video_link()}
 <h2>Reading logs</h2>
+{shot("text-view", "A Spring Boot log in Loglight: coloured levels, folded stack trace, error and warning counts", lazy=False)}
 <table>
 <tr><td>Format detection</td><td>13 built-in formats, generic highlighting for the rest, custom formats with a live tester</td></tr>
 <tr><td>Other file names</td><td>rotated logs (<code>app.log.1</code>, <code>app.log.2026-12-10</code>) and <code>.out</code> files open in Loglight; <i>Open as Loglight</i> for any other text file, <i>Open as Plain Text</i> to undo</td></tr>
@@ -473,6 +495,10 @@ def build():
 <tr><td>Growing logs</td><td>heavy work runs in the background, so big and growing logs don't freeze the IDE; files stay editable</td></tr>
 </table>
 <h2>Understanding errors</h2>
+{shot("filter", "The Loglight Filter panel with level checkboxes and text, logger and thread filters")}
+{shot("patterns", "The Patterns tab grouping repeating errors with counts")}
+{shot("table-big-file", "A 286 MB log with 1.8 million entries open in the Loglight table")}
+{shot("copy-for-ai", "Copy Error for AI: the copied prompt with secrets masked")}
 <table>
 <tr><td>Filters</td><td>levels, text or <code>/regex/</code>, exclude text, logger, thread; stack traces stay with their entry; new lines are filtered as they arrive</td></tr>
 <tr><td>Pattern grouping</td><td>repeating messages grouped ("Order &lt;*&gt; not found" ×1,204), most frequent first; step through or hide them</td></tr>
@@ -506,7 +532,7 @@ def build():
 <h2>JetBrains</h2>
 <p>Installing and updating plugins through JetBrains Marketplace is handled by JetBrains under JetBrains' own privacy policy. If Loglight becomes a paid plugin, licences will be handled by JetBrains, and we may receive the order details JetBrains shares with plugin vendors (such as name, country and licence type), used only to provide the licence and support.</p>
 <h2>This website</h2>
-<p>This site uses no cookies, analytics or trackers. It is hosted on GitHub Pages, which processes standard request data (such as IP addresses) to serve and protect the site.</p>
+<p>This site uses no cookies, analytics or trackers, and embeds nothing from other sites. The demo video is a plain link to YouTube; YouTube's own privacy policy applies once you open it. It is hosted on GitHub Pages, which processes standard request data (such as IP addresses) to serve and protect the site.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:hello.meensat@gmail.com">hello.meensat@gmail.com</a></p>
 """))
