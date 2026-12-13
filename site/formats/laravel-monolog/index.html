@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://javageeks.github.io/loglight-support/formats/laravel-monolog/">
 <link rel="stylesheet" href="/loglight-support/style.css">
 <link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loglight">
+<meta property="og:title" content="Laravel log viewer for PhpStorm (laravel.log) | Loglight">
+<meta property="og:description" content="Open Laravel and Monolog logs in a JetBrains IDE with automatic detection, coloured levels, folded stack traces and error navigation. No setup.">
+<meta property="og:url" content="https://javageeks.github.io/loglight-support/formats/laravel-monolog/">
+<meta property="og:image" content="https://javageeks.github.io/loglight-support/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loglight: readable log files in your JetBrains IDE">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header><div class="in"><a class="brand" href="/loglight-support/"><img src="/loglight-support/favicon.svg" width="26" height="26" alt="">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a><a class="nav-cta" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install</a></nav></div></header>
@@ -16,11 +26,11 @@
 <h1>Laravel and Monolog logs</h1>
 <p class="lead">Laravel's <code>storage/logs/laravel.log</code> and other Monolog line-formatter logs are detected with no setup.</p>
 <h2>Example</h2>
-<pre><code>[2026-11-28 10:15:30] local.INFO: User logged in {&quot;id&quot;:5}
-[2026-11-28 10:15:31] local.ERROR: SQLSTATE[HY000] Connection refused {&quot;exception&quot;:&quot;[object] (PDOException(code: 2002))&quot;}
-#0 /var/www/app/vendor/laravel/framework/src/Illuminate/Database/Connector.php(70): PDO-&gt;__construct()
-#1 /var/www/app/app/Http/Controllers/UserController.php(23): DB::select()
-[2026-11-28 10:15:32] local.WARNING: Cache miss</code></pre>
+<pre><code>[2026-11-28 10:15:30] local.<span class="l-info">INFO</span>: User logged in {"id":5}
+[2026-11-28 10:15:31] local.<span class="l-err">ERROR</span>: SQLSTATE[HY000] Connection refused {"exception":"[object] (PDOException(code: 2002))"}
+<span class="l-dim">#0 /var/www/app/vendor/laravel/framework/src/Illuminate/Database/Connector.php(70): PDO-&gt;__construct()</span>
+<span class="l-dim">#1 /var/www/app/app/Http/Controllers/UserController.php(23): DB::select()</span>
+[2026-11-28 10:15:32] local.<span class="l-warn">WARNING</span>: Cache miss</code></pre>
 <h2>What Loglight reads</h2>
 <p>time, channel (environment), level, message.</p>
 <h2>Notes</h2>

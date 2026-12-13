@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://javageeks.github.io/loglight-support/formats/json-lines/">
 <link rel="stylesheet" href="/loglight-support/style.css">
 <link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loglight">
+<meta property="og:title" content="JSON log viewer for IntelliJ IDEA (Logstash, ECS, pino, bunyan) | Loglight">
+<meta property="og:description" content="Open JSON lines logs in a JetBrains IDE with automatic detection, coloured levels, folded stack traces and error navigation. No setup.">
+<meta property="og:url" content="https://javageeks.github.io/loglight-support/formats/json-lines/">
+<meta property="og:image" content="https://javageeks.github.io/loglight-support/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loglight: readable log files in your JetBrains IDE">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header><div class="in"><a class="brand" href="/loglight-support/"><img src="/loglight-support/favicon.svg" width="26" height="26" alt="">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a><a class="nav-cta" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install</a></nav></div></header>
@@ -16,9 +26,9 @@
 <h1>JSON lines logs</h1>
 <p class="lead">One-JSON-object-per-line logs from Logstash encoder, Elastic Common Schema (ECS), pino, bunyan, Serilog compact JSON and similar writers are detected with no setup.</p>
 <h2>Example</h2>
-<pre><code>{&quot;@timestamp&quot;:&quot;2026-11-28T10:15:30.123Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;logger_name&quot;:&quot;com.example.App&quot;,&quot;thread_name&quot;:&quot;main&quot;,&quot;message&quot;:&quot;Starting&quot;}
-{&quot;@timestamp&quot;:&quot;2026-11-28T10:15:31.456Z&quot;,&quot;level&quot;:&quot;ERROR&quot;,&quot;logger_name&quot;:&quot;com.example.Job&quot;,&quot;thread_name&quot;:&quot;w-1&quot;,&quot;message&quot;:&quot;Job failed&quot;}
-{&quot;@timestamp&quot;:&quot;2026-11-28T10:15:32.789Z&quot;,&quot;log&quot;:{&quot;level&quot;:&quot;warn&quot;,&quot;logger&quot;:&quot;app&quot;},&quot;message&quot;:&quot;Slow start&quot;}</code></pre>
+<pre><code>{"@timestamp":"2026-11-28T10:15:30.123Z","level":"<span class="l-info">INFO</span>","logger_name":"com.example.App","thread_name":"main","message":"Starting"}
+{"@timestamp":"2026-11-28T10:15:31.456Z","level":"<span class="l-err">ERROR</span>","logger_name":"com.example.Job","thread_name":"w-1","message":"Job failed"}
+{"@timestamp":"2026-11-28T10:15:32.789Z","log":{"level":"<span class="l-warn">warn</span>","logger":"app"},"message":"Slow start"}</code></pre>
 <h2>What Loglight reads</h2>
 <p>time, level, logger, thread and message from the usual key names, plus every other field.</p>
 <h2>Notes</h2>

@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://javageeks.github.io/loglight-support/formats/android-logcat/">
 <link rel="stylesheet" href="/loglight-support/style.css">
 <link rel="icon" href="/loglight-support/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loglight">
+<meta property="og:title" content="Android logcat file viewer for Android Studio | Loglight">
+<meta property="og:description" content="Open Android logcat logs in a JetBrains IDE with automatic detection, coloured levels, folded stack traces and error navigation. No setup.">
+<meta property="og:url" content="https://javageeks.github.io/loglight-support/formats/android-logcat/">
+<meta property="og:image" content="https://javageeks.github.io/loglight-support/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loglight: readable log files in your JetBrains IDE">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header><div class="in"><a class="brand" href="/loglight-support/"><img src="/loglight-support/favicon.svg" width="26" height="26" alt="">Loglight</a><nav><a href="/loglight-support/getting-started/">Getting started</a><a href="/loglight-support/formats/">Formats</a><a href="/loglight-support/features/">Features</a><a href="/loglight-support/privacy/">Privacy</a><a href="https://github.com/javageeks/loglight-support/issues">Issues</a><a class="nav-cta" href="https://plugins.jetbrains.com/plugin/36663-loglight--log-file-viewer">Install</a></nav></div></header>
@@ -18,7 +28,7 @@
 <h2>Example</h2>
 <pre><code>11-28 10:15:30.123  1234  5678 I ActivityManager: Start proc 1234:com.example.app
 11-28 10:15:31.456  1234  5678 W OkHttp  : Slow response 2300ms
-11-28 10:15:32.789  1234  5678 E AndroidRuntime: FATAL EXCEPTION: main</code></pre>
+11-28 10:15:32.789  1234  5678 E AndroidRuntime: <span class="l-err">FATAL</span> EXCEPTION: main</code></pre>
 <h2>What Loglight reads</h2>
 <p>time, process and thread ids, priority (V, D, I, W, E, F, A), tag, message.</p>
 <h2>Notes</h2>

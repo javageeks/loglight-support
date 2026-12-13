@@ -220,7 +220,7 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--soft:#151b23;--line:#2b323b;--accent:#fb923c;--accent-2:#fdba74;--code:#161b22;--err:#ff7b72;--warn:#d29922;--hero:#080b0f;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5)}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 img{max-width:100%;height:auto}
 
@@ -235,7 +235,9 @@ header nav a.nav-cta{color:#fff;background:var(--accent);padding:6px 14px;border
 @media (prefers-color-scheme:dark){header nav a.nav-cta{color:#111}}
 header nav a.nav-cta:hover{color:#fff;filter:brightness(1.08)}
 
-main{padding-top:32px;padding-bottom:56px}
+main{flex:1;width:100%;padding-top:32px;padding-bottom:56px}
+pre .l-err{color:var(--err);font-weight:600}pre .l-warn{color:var(--warn);font-weight:600}pre .l-info{color:#1a7f37}pre .l-dim{color:var(--muted)}
+@media (prefers-color-scheme:dark){pre .l-info{color:#3fb950}}
 h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin:44px 0 12px}
 h3{font-size:18px;margin:0 0 6px}
@@ -349,6 +351,16 @@ def page(path, title, description, body, script=""):
 <link rel="canonical" href="{BASE_URL}{path}">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loglight">
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{BASE_URL}{path}">
+<meta property="og:image" content="{BASE_URL}/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loglight: readable log files in your JetBrains IDE">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header><div class="in"><a class="brand" href="/"><img src="/favicon.svg" width="26" height="26" alt="">Loglight</a><nav>{nav}<a class="nav-cta" href="{MARKETPLACE}">Install</a></nav></div></header>
@@ -461,6 +473,28 @@ def icon(kind):
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths[kind]}</svg></span>')
 
 
+LEVELS = [("l-err", r"ERROR|FATAL|SEVERE|CRITICAL|error|fatal|crit|emerg|alert"),
+          ("l-warn", r"WARN|WARNING|warn|warning"), ("l-info", r"INFO|info|notice"), ("l-dim", r"DEBUG|TRACE|debug|trace")]
+
+
+def colour_log(text):
+    """Escapes a sample log and colours it roughly the way Loglight does: levels, exceptions, stack frames."""
+    out = []
+    for line in text.split("\n"):
+        t = e(line, quote=False)
+        if re.match(r"\s+(at |File |\.\.\. \d+ more)|#\d+ |\s+\^", line) or line.startswith("Traceback"):
+            out.append(f'<span class="l-dim">{t}</span>'); continue
+        if re.match(r"(Caused by: |[\w.$]+(Exception|Error)\b)", line):
+            out.append(f'<span class="l-err">{t}</span>'); continue
+        for cls, words in LEVELS:
+            m = re.search(rf"(?<![\w-])({words})(?![\w-])", t)
+            if m:
+                t = t[:m.start()] + f'<span class="{cls}">{m.group(1)}</span>' + t[m.end():]
+                break
+        out.append(t)
+    return "\n".join(out)
+
+
 def install_block():
     return (f'<p><a class="btn" href="{MARKETPLACE}">Get Loglight from JetBrains Marketplace</a></p>'
             '<p>Or in your IDE: <b>Settings → Plugins → Marketplace</b>, search for <b>Loglight</b>, click <b>Install</b>.'
@@ -533,6 +567,7 @@ def build():
 {install_block()}
 <h2>1. Open a log file</h2>
 <p>Open any <code>.log</code> file in the editor. Loglight detects the format from the first lines and shows it in the bar above the file, with the number of errors and warnings. If the guess is wrong, click <b>Re-detect</b>, or add your own format under <b>Settings</b> (link in the same bar).</p>
+{shot("text-view")}
 <h2>2. Jump to the problems</h2>
 <p>Click the error or warning count in the bar to go to the next one. From the keyboard:</p>
 <table><tr><th>Action</th><th>Windows / Linux</th></tr>
@@ -541,8 +576,10 @@ def build():
 <p>All of these are in the editor's right-click menu and can be changed under <b>Settings → Keymap</b>. Ctrl+click (Cmd+click on macOS) a stack frame to open the source line.</p>
 <h2>3. Filter, group and switch to the table</h2>
 <p>Open <b>View → Tool Windows → Loglight</b>. The <b>Filter</b> tab hides levels, text, loggers or threads (hidden lines fold into "⋯ N lines hidden by filter"). The <b>Patterns</b> tab groups repeating messages so you can see what's noisy. Switch the editor from <b>Text</b> to <b>Table</b> at the bottom of the editor for one row per entry, with JSON fields as columns.</p>
+{shot("filter")}
 <h2>4. Ask an AI about an error</h2>
 <p>Right-click an error line and choose <b>Copy Error for AI</b>. Loglight copies the entry, its stack trace and the lines before it as a prompt, with emails, IP addresses, tokens and keys masked. Paste it into any AI chat.</p>
+{shot("copy-for-ai")}
 <h2 id="ideolog">Using Ideolog or another log plugin too?</h2>
 <p>Only one plugin can own <code>*.log</code>. Under <b>Settings → Editor → File Types</b>, select <b>Loglight Log</b> and make sure <code>*.log</code> is listed there.</p>
 <h2 id="other-files">Opening files that don't end in .log</h2>
@@ -574,7 +611,7 @@ def build():
 <h1>{e(fm['name'])} logs</h1>
 <p class="lead">{fm['intro']}</p>
 <h2>Example</h2>
-<pre><code>{e(fm['sample'])}</code></pre>
+<pre><code>{colour_log(fm['sample'])}</code></pre>
 <h2>What Loglight reads</h2>
 <p>{fm['fields']}.</p>
 <h2>Notes</h2>
